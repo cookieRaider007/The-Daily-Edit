@@ -1,0 +1,2 @@
+# The-Daily-Edit
+Magazine
