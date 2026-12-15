@@ -1,5 +1,5 @@
 const prefix='daily-edit-'+self.registration.scope+'-';
-const current=prefix+'a0c6a592cef60541';
+const current=prefix+'5111916f86ee7bb4';
 const files=["./edit-guide.html", "./edit-update-test.html", "./edit-001.html", "./edit-002.html", "./edit-003.html", "./edit-004.html", "./edit-friday.html", "./icon-192.png", "./icon-512.png", "./index.html", "./manifest.webmanifest"];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
