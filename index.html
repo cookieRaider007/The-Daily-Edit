@@ -62,17 +62,23 @@ nav{margin:0 0 18px;flex-wrap:wrap;column-gap:clamp(10px,3vw,24px);row-gap:0}
 .feed .story:first-child .tag{color:var(--lead)}
 .feed .story:first-child h3{font-size:clamp(36px,5vw,56px)}
 .feed .story:first-child p{color:inherit;max-width:65ch;font-size:17px}
+#discover{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#discover h2{font-size:36px}
+#choose{min-height:44px;text-decoration:underline;color:var(--accent);font-weight:600}
+#explore{margin-top:14px}
 </style></head><body>
 <main id="home">
 <header><h1>The Daily Edit</h1><div class="tools"><button id="install" hidden>Install</button><button id="mode" aria-label="Toggle dark mode" title="Dark mode">☾</button></div></header>
-<div class="over"><span>Philippine edition</span><span id="network" role="status"></span></div>
+<div class="over"><span>Weekly magazine</span><span id="network" role="status"></span></div>
 <nav aria-label="Library"><button data-view="feed" aria-pressed="true">For You</button><button data-view="all" aria-pressed="false">Issues</button><button data-view="resume" aria-pressed="false">Continue reading</button><button data-view="saved" aria-pressed="false">Saved</button></nav>
 <section id="topics" aria-labelledby="pickTitle" hidden>
 <h2 id="pickTitle">What do you love to read?</h2>
-<p>Check a category to follow it all, or expand its name to choose topics. Numbers show available stories. You can follow topics with zero stories, too.</p>
+<p>Check a category to follow it all, or expand its name to choose topics. Numbers show available stories. Your choices stay on this device.</p>
+<button id="explore" class="action">Browse all topics →</button>
 <div id="choices"></div>
 <button class="action" id="done">Show my feed →</button>
 </section>
+<div id="discover" hidden><h2>Explore</h2><button id="choose">Choose topics</button></div>
 <div id="summary" hidden><span id="following"></span><button id="editTopics">Edit topics</button></div>
 <p id="storageWarning" role="status" hidden>Topics could only be saved for this session.</p>
 <a id="sample" hidden><span><strong>Update Test</strong><small>Open the two-page sample</small></span><span aria-hidden="true">→</span></a><div id="hero"></div><div id="alert" role="alert"></div>
@@ -87,6 +93,8 @@ nav{margin:0 0 18px;flex-wrap:wrap;column-gap:clamp(10px,3vw,24px);row-gap:0}
 'use strict';
 const $=id=>document.getElementById(id);
 const issues=JSON.parse($('catalog').textContent);
+const guide={"slug": "guide", "file": "edit-guide.html", "key": "daily-edit-guide-v1", "label": "Field Guide", "date": "", "stories": [{"title": "The NBA in six neighborhoods", "deck": "Thirty teams, two conferences and a way to find a second team to watch.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA"}, {"title": "A bright bowl from the pantry", "deck": "Chickpeas, lemon and a little patience turn into a ten-minute lunch.", "topics": ["Recipes", "Cooking", "Healthy Eating"], "section": "Recipes · Cooking"}, {"title": "One square, three centuries", "deck": "Build a walking route around a single public space.", "topics": ["Destinations", "City Guides", "Architecture"], "section": "Destinations · City Guides"}, {"title": "The timestamp behind a headline", "deck": "How to follow a developing election story across time zones.", "topics": ["World News", "Politics", "Breaking Headlines"], "section": "World News · Politics"}, {"title": "A small test before a big demo", "deck": "Find out whether a prototype can handle a question it cannot answer.", "topics": ["AI", "Software Development", "Startups"], "section": "AI · Software Development"}, {"title": "Why a city can keep yesterday’s heat", "deck": "The warmest part of a summer walk can change after sunset.", "topics": ["Space", "Environment", "Climate"], "section": "Space · Environment"}, {"title": "The apartment with the cheaper commute", "deck": "Compare two rents using the cost of an ordinary month.", "topics": ["Personal Finance", "Real Estate"], "section": "Personal Finance · Real Estate"}, {"title": "The scene that changes with the sound", "deck": "Rewatch a favorite scene and listen for the invisible cut.", "topics": ["Movies", "TV", "Music"], "section": "Movies · TV"}, {"title": "The color that changes rooms", "deck": "Before buying paint, borrow a trick from a fitting room.", "topics": ["Fashion", "Design", "Home & Garden"], "section": "Fashion · Design"}, {"title": "Atlantic • Reading a switch", "deck": "Boston Celtics, Brooklyn Nets, New York Knicks, Philadelphia 76ers and Toronto Raptors.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA"}, {"title": "Central • The invisible box-out", "deck": "Chicago Bulls, Cleveland Cavaliers, Detroit Pistons, Indiana Pacers and Milwaukee Bucks.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA"}, {"title": "Southeast • The corner decision", "deck": "Atlanta Hawks, Charlotte Hornets, Miami Heat, Orlando Magic and Washington Wizards.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA"}, {"title": "Northwest • Measuring pace", "deck": "Denver Nuggets, Minnesota Timberwolves, Oklahoma City Thunder, Portland Trail Blazers and Utah Jazz.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA"}, {"title": "Pacific • The second screen", "deck": "Golden State Warriors, LA Clippers, Los Angeles Lakers, Phoenix Suns and Sacramento Kings.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA"}, {"title": "Southwest • Count the runners", "deck": "Dallas Mavericks, Houston Rockets, Memphis Grizzlies, New Orleans Pelicans and San Antonio Spurs.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA"}, {"title": "How much room does a possession have?", "deck": "Compare the spacing in a WNBA game with an international game.", "topics": ["Basketball", "WNBA"], "section": "Basketball · WNBA"}, {"title": "The first five seconds after a turnover", "deck": "Watch how a team changes direction in soccer and American football.", "topics": ["Football", "Soccer", "Fitness"], "section": "Football · Soccer"}, {"title": "Where the feet go after the shot", "deck": "A boxing round and a tennis rally both reward a good recovery position.", "topics": ["Combat Sports", "Tennis"], "section": "Combat Sports · Tennis"}, {"title": "What a city budget actually bought", "deck": "Follow a public project from an announcement to a completed street.", "topics": ["Local News", "Philippines"], "section": "Local News · Philippines"}, {"title": "When a risk gets cut in half", "deck": "Two ways of describing the same result can feel very different.", "topics": ["Health", "Medicine", "Psychology"], "section": "Health · Medicine"}, {"title": "An ordinary shard with an address", "deck": "Why an excavation records the ground around a find.", "topics": ["Archaeology"], "section": "Archaeology"}, {"title": "Why the index rose when most shares fell", "deck": "Three imaginary companies explain a market headline.", "topics": ["Investing", "Markets"], "section": "Investing · Markets"}, {"title": "A meeting with a decision at the end", "deck": "Turn a small business experiment into a useful conversation.", "topics": ["Leadership", "Entrepreneurship"], "section": "Leadership · Entrepreneurship"}, {"title": "Who actually wrote the memoir?", "deck": "The title page can tell you more than the cover.", "topics": ["Celebrities", "Books"], "section": "Celebrities · Books"}, {"title": "A family portrait without faces", "deck": "An afternoon photo project built from everyday objects.", "topics": ["Parenting", "Photography"], "section": "Parenting · Photography"}, {"title": "How to read a tasting note", "deck": "Translate the language of a restaurant menu into a useful question.", "topics": ["Restaurants", "Wine", "Coffee"], "section": "Restaurants · Wine"}, {"title": "A photo walk with a turnaround time", "deck": "Build a short trail itinerary around daylight and the return trip.", "topics": ["Adventure Travel", "Travel Photography"], "section": "Adventure Travel · Travel Photography"}, {"title": "The fare after the extras", "deck": "Build a door-to-door comparison before booking.", "topics": ["Airlines"], "section": "Airlines"}]};
+const library=[guide,...issues];
 const bundled=JSON.parse($('contents').textContent);
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let view='feed', token=0, promptInstall, lastFocus, savedY=0;
@@ -99,7 +107,7 @@ const categories={
   'Business & Finance':['Personal Finance','Investing','Entrepreneurship','Markets','Leadership','Real Estate'],
   Science:['Space','Health','Medicine','Environment','Psychology','Archaeology'],
   Entertainment:['Movies','TV','Music','Celebrities','Gaming','Books','Puzzles'],
-  Sports:['Football','Basketball','Combat Sports','Soccer','Tennis','Fitness'],
+  Sports:['Football','Basketball','NBA','WNBA','Combat Sports','Soccer','Tennis','Fitness'],
   'Lifestyle & Culture':['Design','Architecture','Fashion','Photography','Parenting','Home & Garden'],
   'Food & Dining':['Recipes','Cooking','Healthy Eating','Restaurants','Wine','Coffee'],
   Travel:['Destinations','Adventure Travel','Travel Photography','Airlines','City Guides']
@@ -133,10 +141,12 @@ function tagsFor(article){
 }
 const storyTags=new Map();
 const counts=new Map();
-for(const issue of issues){
+for(const issue of library){
   if(issue.sample)continue;
   for(const article of issue.stories){
     const tags=tagsFor(article);
+    if(tags.has('NBA')||tags.has('WNBA'))tags.add('Basketball');
+    if(issue!==guide&&/Sixers|Philadelphia|76ers/.test(article.section))tags.add('NBA');
     storyTags.set(article,tags);
     for(const tag of tags)counts.set(tag,(counts.get(tag)||0)+1);
   }
@@ -145,7 +155,18 @@ const topicKey='de-favorite-topics';
 const stored=read(topicKey);
 const favorites=new Set((Array.isArray(stored)?stored:[])
   .map(tag=>legacy[tag]||tag).filter(tag=>topics.has(tag)));
-let editing=!favorites.size;
+let editing=!favorites.size, exploring=false;
+$('explore').onclick=()=>{
+  exploring=true;
+  editing=false;
+  $('query').value='';
+  render();
+  $('choose').focus();
+};
+$('choose').onclick=()=>{
+  exploring=false;
+  $('editTopics').click();
+};
 function selectTopics(tags,selected){
   for(const tag of tags){
     if(selected)favorites.add(tag);
@@ -218,27 +239,29 @@ function render(){
   const search=$('query').value.trim().toLocaleLowerCase();
   const feed=view==='feed';
   $('topics').hidden=!feed||!editing;
-  $('summary').hidden=!feed||editing;
+  $('discover').hidden=!feed||!exploring;
+  $('summary').hidden=!feed||editing||exploring;
   $('following').textContent=controls.flatMap(update=>update()).join(' · ');
   $('done').textContent=favorites.size?'Show my feed →':'Browse all issues →';
-  document.querySelector('.results-head').hidden=feed&&!favorites.size;
-  $('query').placeholder=feed?'Search my topics':'Search stories';
+  document.querySelector('.results-head').hidden=feed&&!exploring&&!favorites.size;
+  $('query').placeholder=feed&&!exploring?'Search my topics':'Search stories';
   document.querySelectorAll('nav button').forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.view===view)));
   const browse=!search&&view==='all';
   $('sample').hidden=!sample||!browse;if(sample)$('sample').href=address(sample);$('hero').hidden=!browse;
   if(browse)$('hero').innerHTML='<a class="hero" href="'+address(main)+'"><img alt="'+esc(main.caption)+'" src="'+main.cover+'"><article><div class="tag">'+esc(main.label)+' · '+main.date+'</div><h2>'+esc(main.title)+'</h2><p>'+esc(main.deck)+'</p><span class="action">'+(state.page?'Continue on page '+(state.page+1):'Read latest issue')+' <span aria-hidden="true">→</span></span></article></a>';
   const entries=[];
+  if(browse)entries.push('<a class="story" href="'+address(guide)+'"><div class="tag">Field Guide</div><h3>Explore all nine sections</h3><p>'+guide.stories.length+' short reads · Open guide →</p></a>');
   let qty=0;
-  for(const issue of issues){
+  for(const issue of library){
     const st=read(issue.key), page=st.page||0;
     if(browse){
-      if(issue===main||issue.sample)continue;
+      if(issue===guide||issue===main||issue.sample)continue;
       entries.push('<a class="card" href="'+address(issue)+'"><img src="'+issue.cover+'" alt="'+esc(issue.caption)+'"><div class="tag">'+esc(issue.label)+'</div><h3>'+esc(issue.title)+'</h3><p>'+issue.date+' · '+(st.page?'Page '+(page+1):issue.stories.length+' pages')+'</p></a>');
       continue;
     }
     issue.stories.forEach((article,i)=>{
       const tags=[...(storyTags.get(article)||[])];
-      if(feed&&!tags.some(tag=>favorites.has(tag)))return;
+      if(feed&&!(exploring&&tags.length)&&!tags.some(tag=>favorites.has(tag)))return;
       if(view==='saved'&&!st.marks?.includes(i))return;
       if(view==='resume'&&(!st.opened||page!==i))return;
       if(search&&![article.title,article.section,article.deck,issue.label,issue.date,...tags].join(' ').toLocaleLowerCase().includes(search))return;
@@ -247,12 +270,13 @@ function render(){
   }
   $('total').textContent=browse?issues.filter(i=>!i.sample).length+' issues':qty+(qty===1?' story':' stories');
   $('list').className=browse?'grid':feed?'feed':'';
-  $('list').innerHTML=entries.join('')||(feed&&!favorites.size?'':search?'No matching stories.':feed?'No stories for these topics yet. Future matches will appear here.':view==='saved'?'Tap Bookmark on any page to keep it here.':'Open an issue to start reading.');
+  $('list').innerHTML=entries.join('')||(feed&&!exploring&&!favorites.size?'':search?'No matching stories.':feed?'No stories for these topics yet. Future matches will appear here.':view==='saved'?'Tap Bookmark on any page to keep it here.':'Open an issue to start reading.');
 }
 $('query').oninput=render;
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
   view=b.dataset.view;
   $('query').value='';
+  exploring=false;
   editing=!favorites.size;
   render();
 };
@@ -260,7 +284,7 @@ $('credits').innerHTML=issues.filter(i=>!i.sample).map(i=>'<p>'+esc(i.label)+' �
 async function route(){
   const serial=++token;
   const [,slug,page]=location.hash.split('/');
-  const issue=location.hash.startsWith('#read/')&&issues.find(item=>item.slug===slug);
+  const issue=location.hash.startsWith('#read/')&&library.find(item=>item.slug===slug);
   const frame=$('reader');
   $('alert').textContent='';
   if(!issue){
