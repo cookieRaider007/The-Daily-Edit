@@ -32,8 +32,20 @@ nav{margin:0 0 18px;flex-wrap:wrap;column-gap:clamp(10px,3vw,24px);row-gap:0}
 #topics{background:var(--panel);color:var(--pale);padding:clamp(18px,4vw,36px)}
 #topics h2{font-size:clamp(33px,5vw,52px);margin-bottom:10px}
 #topics p{font-size:14px}
-#choices{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
-#choices button{border:1px solid #91ada5;border-radius:30px;padding:9px 15px;min-height:44px;font-size:15px}
+#choices{margin:20px 0;border-bottom:1px solid #63827a}
+.category{position:relative;border-top:1px solid #63827a}
+.category>label{position:absolute;display:grid;place-items:center;width:44px;height:56px;cursor:pointer}
+.category input{width:21px;height:21px;accent-color:var(--lead);cursor:pointer;color-scheme:dark}
+.category summary{margin-left:46px;display:flex;align-items:center;gap:8px;min-height:56px;font:clamp(18px,4vw,24px)/1.15 Georgia,serif}
+.category summary::-webkit-details-marker{display:none}
+.category summary:after{content:"＋";color:var(--lead);font:20px system-ui}
+.category details[open] summary:after{content:"−"}
+.category small{margin-left:auto;font:13px system-ui;color:var(--lead);white-space:nowrap}
+.category div{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 16px}
+#choices button:after{content:attr(data-count);font-size:12px;margin-left:7px}
+#choices :focus-visible{outline:2px solid var(--lead);outline-offset:2px}
+#following{min-width:0;overflow-wrap:anywhere}
+#choices button{border:1px solid #91ada5;border-radius:30px;padding:9px 12px;min-height:44px;font-size:15px}
 #choices button:before{content:"+ ";color:var(--lead)}
 #choices button[aria-pressed=true]{background:var(--lead);border-color:var(--lead);color:var(--panel);font-weight:650}
 #choices button[aria-pressed=true]:before{content:"✓ ";color:inherit}
@@ -57,7 +69,7 @@ nav{margin:0 0 18px;flex-wrap:wrap;column-gap:clamp(10px,3vw,24px);row-gap:0}
 <nav aria-label="Library"><button data-view="feed" aria-pressed="true">For You</button><button data-view="all" aria-pressed="false">Issues</button><button data-view="resume" aria-pressed="false">Continue reading</button><button data-view="saved" aria-pressed="false">Saved</button></nav>
 <section id="topics" aria-labelledby="pickTitle" hidden>
 <h2 id="pickTitle">What do you love to read?</h2>
-<p>Pick one or more topics for your feed. You can change them anytime.</p>
+<p>Check a category to follow it all, or expand its name to choose topics. Numbers show available stories. You can follow topics with zero stories, too.</p>
 <div id="choices"></div>
 <button class="action" id="done">Show my feed →</button>
 </section>
@@ -81,45 +93,102 @@ let view='feed', token=0, promptInstall, lastFocus, savedY=0;
 function read(key){
   try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}
 }
-// Normalize section labels from both generations of the magazine.
-const aliases=new Map([
-    ['Sixers','Basketball'],['Philadelphia','Basketball'],
-    ['Galaxy','Technology'],['Samsung','Technology'],['Weekend','Philippines'],
-  ]);
-function topicOf(article){
-  const [section,subsection='']=article.section.split(/\s*[·/]\s*/);
-  if(section==='Gaming' && /^(Quest|VR)\b/.test(subsection))return 'VR';
-  if(['Closing','Back page'].includes(section)&&/puzzle/i.test(subsection))return 'Puzzles';
-  if(section==='Closing essay'&&article.title==='Keep one possession')return 'Basketball';
-  if(/^(Cover|Editor|From the editor|Back page|Closing)/.test(section))return null;
-  return aliases.get(section)||section;
+const categories={
+  News:['World News','Politics','Local News','Climate','Breaking Headlines','Philippines'],
+  Technology:['AI','Cybersecurity','Gadgets','Consumer Tech','Startups','Software Development','VR'],
+  'Business & Finance':['Personal Finance','Investing','Entrepreneurship','Markets','Leadership','Real Estate'],
+  Science:['Space','Health','Medicine','Environment','Psychology','Archaeology'],
+  Entertainment:['Movies','TV','Music','Celebrities','Gaming','Books','Puzzles'],
+  Sports:['Football','Basketball','Combat Sports','Soccer','Tennis','Fitness'],
+  'Lifestyle & Culture':['Design','Architecture','Fashion','Photography','Parenting','Home & Garden'],
+  'Food & Dining':['Recipes','Cooking','Healthy Eating','Restaurants','Wine','Coffee'],
+  Travel:['Destinations','Adventure Travel','Travel Photography','Airlines','City Guides']
+};
+const groups=Object.entries(categories);
+const topics=new Set(Object.values(categories).flat());
+const legacy={Technology:'Consumer Tech',World:'World News',Business:'Entrepreneurship'};
+const aliases=new Map(Object.entries({...legacy,Sixers:'Basketball',Philadelphia:'Basketball',
+  Galaxy:'Consumer Tech',Samsung:'Consumer Tech',Weekend:'Philippines'}));
+
+// New editions can supply explicit topics. Older editions use section labels.
+function tagsFor(article){
+  const explicit=article.topics?.filter?.(tag=>topics.has(tag));
+  if(explicit?.length)return new Set(explicit);
+  const [section,sub='']=article.section.split(/\s*[·/]\s*/);
+  if(['Closing','Back page'].includes(section)&&/puzzle/i.test(sub))return new Set(['Puzzles']);
+  if(article.title==='Keep one possession')return new Set(['Basketball']);
+  if(/^(Cover|Editor|From the editor|Back page|Closing)/.test(section))return new Set();
+  if(Object.hasOwn(categories,section)&&topics.has(sub))return new Set([sub]);
+  let primary=aliases.get(section)||section;
+  if(section==='Gaming'&&/^(Quest|VR)\b/.test(sub))primary='VR';
+  const tags=new Set([primary,sub].filter(tag=>topics.has(tag)));
+  if(primary==='Philippines')tags.add('Local News');
+  if(/^(Spaceflight|Astronomy|Night sky|Pampanga|Imaging)$/.test(sub))tags.add('Space');
+  if(/^(Security|Secure Folder)$/.test(sub))tags.add('Cybersecurity');
+  if(/^(S24 Ultra|Galaxy optics|Galaxy camera|USB-C|S Pen|Steam Deck)$/.test(sub))tags.add('Gadgets');
+  if(/^(Camera|Galaxy camera|Galaxy optics|Photo archive|Images|Photo verification)$/.test(sub))tags.add('Photography');
+  if(sub==='GTA VI'&&/score|radio/i.test(article.title))tags.add('Music');
+  if(/^(WebXR workshop|Development)$/.test(sub))tags.add('Software Development');
+  return tags;
 }
-const topics=[...new Set(issues.filter(issue=>!issue.sample)
-  .flatMap(issue=>issue.stories.map(topicOf)).filter(Boolean))];
+const storyTags=new Map();
+const counts=new Map();
+for(const issue of issues){
+  if(issue.sample)continue;
+  for(const article of issue.stories){
+    const tags=tagsFor(article);
+    storyTags.set(article,tags);
+    for(const tag of tags)counts.set(tag,(counts.get(tag)||0)+1);
+  }
+}
 const topicKey='de-favorite-topics';
 const stored=read(topicKey);
-const favorites=new Set(topics.filter(topic=>Array.isArray(stored)&&stored.includes(topic)));
+const favorites=new Set((Array.isArray(stored)?stored:[])
+  .map(tag=>legacy[tag]||tag).filter(tag=>topics.has(tag)));
 let editing=!favorites.size;
-for(const topic of topics){
-  const button=document.createElement('button');
-  button.textContent=topic;
-  button.setAttribute('aria-pressed',String(favorites.has(topic)));
-  button.onclick=()=>{
-    if(favorites.has(topic))favorites.delete(topic);
-    else favorites.add(topic);
-    button.setAttribute('aria-pressed',String(favorites.has(topic)));
-    try{
-      localStorage.setItem(topicKey,JSON.stringify([...favorites]));
-      $('storageWarning').hidden=true;
-    }catch{$('storageWarning').hidden=false}
-    render();
-  };
-  $('choices').append(button);
+function selectTopics(tags,selected){
+  for(const tag of tags){
+    if(selected)favorites.add(tag);
+    else favorites.delete(tag);
+  }
+  try{
+    localStorage.setItem(topicKey,JSON.stringify([...favorites]));
+    $('storageWarning').hidden=true;
+  }catch{$('storageWarning').hidden=false}
+  $('query').value='';
+  render();
 }
+const controls=groups.map(([name,tags])=>{
+  const row=document.createElement('div');
+  row.className='category';
+  row.innerHTML='<label><input type="checkbox" aria-label="Follow all in '+esc(name)+'"></label>'+
+    '<details><summary>'+esc(name)+'<small></small></summary><div></div></details>';
+  const box=row.querySelector('input');
+  box.onchange=()=>selectTopics(tags,box.checked);
+  const buttons=tags.map(tag=>{
+    const button=document.createElement('button');
+    button.textContent=tag;
+    const count=counts.get(tag)||0;
+    button.dataset.count=count;
+    button.setAttribute('aria-label',tag+', '+count+(count===1?' story':' stories'));
+    button.onclick=()=>selectTopics([tag],!favorites.has(tag));
+    row.querySelector('details div').append(button);
+    return button;
+  });
+  $('choices').append(row);
+  return ()=>{
+    const selected=tags.filter(tag=>favorites.has(tag));
+    box.checked=selected.length===tags.length;
+    box.indeterminate=!!selected.length&&!box.checked;
+    row.querySelector('small').textContent=selected.length+'/'+tags.length;
+    buttons.forEach(button=>button.setAttribute('aria-pressed',String(favorites.has(button.textContent))));
+    return box.checked?[name]:selected;
+  };
+});
 $('editTopics').onclick=()=>{
   editing=true;
   render();
-  $('choices').firstElementChild.focus();
+  $('choices').querySelector('input').focus();
 };
 $('done').onclick=()=>{
   if(!favorites.size){
@@ -150,7 +219,7 @@ function render(){
   const feed=view==='feed';
   $('topics').hidden=!feed||!editing;
   $('summary').hidden=!feed||editing;
-  $('following').textContent=[...favorites].join(' · ');
+  $('following').textContent=controls.flatMap(update=>update()).join(' · ');
   $('done').textContent=favorites.size?'Show my feed →':'Browse all issues →';
   document.querySelector('.results-head').hidden=feed&&!favorites.size;
   $('query').placeholder=feed?'Search my topics':'Search stories';
@@ -168,16 +237,17 @@ function render(){
       continue;
     }
     issue.stories.forEach((article,i)=>{
-      if(feed&&(issue.sample||!favorites.has(topicOf(article))))return;
+      const tags=[...(storyTags.get(article)||[])];
+      if(feed&&!tags.some(tag=>favorites.has(tag)))return;
       if(view==='saved'&&!st.marks?.includes(i))return;
       if(view==='resume'&&(!st.opened||page!==i))return;
-      if(search&&![article.title,article.section,article.deck,issue.label,issue.date,topicOf(article)].join(' ').toLocaleLowerCase().includes(search))return;
+      if(search&&![article.title,article.section,article.deck,issue.label,issue.date,...tags].join(' ').toLocaleLowerCase().includes(search))return;
       entries.push('<a class="story" href="'+address(issue,i)+'"><div class="tag">'+esc(issue.label)+' · '+esc(article.section)+' · '+(i+1)+'</div><h3>'+esc(article.title)+'</h3><p>'+esc(article.deck)+'</p></a>');qty++;
     });
   }
   $('total').textContent=browse?issues.filter(i=>!i.sample).length+' issues':qty+(qty===1?' story':' stories');
   $('list').className=browse?'grid':feed?'feed':'';
-  $('list').innerHTML=entries.join('')||(feed&&!favorites.size?'':search?'No matching stories.':view==='saved'?'Tap Bookmark on any page to keep it here.':'Open an issue to start reading.');
+  $('list').innerHTML=entries.join('')||(feed&&!favorites.size?'':search?'No matching stories.':feed?'No stories for these topics yet. Future matches will appear here.':view==='saved'?'Tap Bookmark on any page to keep it here.':'Open an issue to start reading.');
 }
 $('query').oninput=render;
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
