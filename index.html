@@ -93,7 +93,413 @@ nav{margin:0 0 18px;flex-wrap:wrap;column-gap:clamp(10px,3vw,24px);row-gap:0}
 'use strict';
 const $=id=>document.getElementById(id);
 const issues=JSON.parse($('catalog').textContent);
-const guide={"slug": "guide", "file": "edit-guide.html", "key": "daily-edit-guide-v1", "label": "Field Guide", "date": "", "stories": [{"title": "The NBA in six neighborhoods", "deck": "Thirty teams, two conferences and a way to find a second team to watch.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA"}, {"title": "A bright bowl from the pantry", "deck": "Chickpeas, lemon and a little patience turn into a ten-minute lunch.", "topics": ["Recipes", "Cooking", "Healthy Eating"], "section": "Recipes · Cooking"}, {"title": "One square, three centuries", "deck": "Build a walking route around a single public space.", "topics": ["Destinations", "City Guides", "Architecture"], "section": "Destinations · City Guides"}, {"title": "The timestamp behind a headline", "deck": "How to follow a developing election story across time zones.", "topics": ["World News", "Politics", "Breaking Headlines"], "section": "World News · Politics"}, {"title": "A small test before a big demo", "deck": "Find out whether a prototype can handle a question it cannot answer.", "topics": ["AI", "Software Development", "Startups"], "section": "AI · Software Development"}, {"title": "Why a city can keep yesterday’s heat", "deck": "The warmest part of a summer walk can change after sunset.", "topics": ["Space", "Environment", "Climate"], "section": "Space · Environment"}, {"title": "The apartment with the cheaper commute", "deck": "Compare two rents using the cost of an ordinary month.", "topics": ["Personal Finance", "Real Estate"], "section": "Personal Finance · Real Estate"}, {"title": "The scene that changes with the sound", "deck": "Rewatch a favorite scene and listen for the invisible cut.", "topics": ["Movies", "TV", "Music"], "section": "Movies · TV"}, {"title": "The color that changes rooms", "deck": "Before buying paint, borrow a trick from a fitting room.", "topics": ["Fashion", "Design", "Home & Garden"], "section": "Fashion · Design"}, {"title": "Atlantic • Reading a switch", "deck": "Boston Celtics, Brooklyn Nets, New York Knicks, Philadelphia 76ers and Toronto Raptors.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA"}, {"title": "Central • The invisible box-out", "deck": "Chicago Bulls, Cleveland Cavaliers, Detroit Pistons, Indiana Pacers and Milwaukee Bucks.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA"}, {"title": "Southeast • The corner decision", "deck": "Atlanta Hawks, Charlotte Hornets, Miami Heat, Orlando Magic and Washington Wizards.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA"}, {"title": "Northwest • Measuring pace", "deck": "Denver Nuggets, Minnesota Timberwolves, Oklahoma City Thunder, Portland Trail Blazers and Utah Jazz.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA"}, {"title": "Pacific • The second screen", "deck": "Golden State Warriors, LA Clippers, Los Angeles Lakers, Phoenix Suns and Sacramento Kings.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA"}, {"title": "Southwest • Count the runners", "deck": "Dallas Mavericks, Houston Rockets, Memphis Grizzlies, New Orleans Pelicans and San Antonio Spurs.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA"}, {"title": "How much room does a possession have?", "deck": "Compare the spacing in a WNBA game with an international game.", "topics": ["Basketball", "WNBA"], "section": "Basketball · WNBA"}, {"title": "The first five seconds after a turnover", "deck": "Watch how a team changes direction in soccer and American football.", "topics": ["Football", "Soccer", "Fitness"], "section": "Football · Soccer"}, {"title": "Where the feet go after the shot", "deck": "A boxing round and a tennis rally both reward a good recovery position.", "topics": ["Combat Sports", "Tennis"], "section": "Combat Sports · Tennis"}, {"title": "What a city budget actually bought", "deck": "Follow a public project from an announcement to a completed street.", "topics": ["Local News", "Philippines"], "section": "Local News · Philippines"}, {"title": "When a risk gets cut in half", "deck": "Two ways of describing the same result can feel very different.", "topics": ["Health", "Medicine", "Psychology"], "section": "Health · Medicine"}, {"title": "An ordinary shard with an address", "deck": "Why an excavation records the ground around a find.", "topics": ["Archaeology"], "section": "Archaeology"}, {"title": "Why the index rose when most shares fell", "deck": "Three imaginary companies explain a market headline.", "topics": ["Investing", "Markets"], "section": "Investing · Markets"}, {"title": "A meeting with a decision at the end", "deck": "Turn a small business experiment into a useful conversation.", "topics": ["Leadership", "Entrepreneurship"], "section": "Leadership · Entrepreneurship"}, {"title": "Who actually wrote the memoir?", "deck": "The title page can tell you more than the cover.", "topics": ["Celebrities", "Books"], "section": "Celebrities · Books"}, {"title": "A family portrait without faces", "deck": "An afternoon photo project built from everyday objects.", "topics": ["Parenting", "Photography"], "section": "Parenting · Photography"}, {"title": "How to read a tasting note", "deck": "Translate the language of a restaurant menu into a useful question.", "topics": ["Restaurants", "Wine", "Coffee"], "section": "Restaurants · Wine"}, {"title": "A photo walk with a turnaround time", "deck": "Build a short trail itinerary around daylight and the return trip.", "topics": ["Adventure Travel", "Travel Photography"], "section": "Adventure Travel · Travel Photography"}, {"title": "The fare after the extras", "deck": "Build a door-to-door comparison before booking.", "topics": ["Airlines"], "section": "Airlines"}]};
+const guide={
+  "slug": "guide",
+  "file": "edit-guide.html",
+  "key": "daily-edit-guide-v1",
+  "label": "Field Guide",
+  "date": "",
+  "stories": [
+    {
+      "title": "The NBA in six neighborhoods",
+      "deck": "Thirty teams, two conferences and a way to find a second team to watch.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA"
+    },
+    {
+      "title": "A bright bowl from the pantry",
+      "deck": "Chickpeas, lemon and a little patience turn into a ten-minute lunch.",
+      "topics": [
+        "Recipes",
+        "Cooking",
+        "Healthy Eating"
+      ],
+      "section": "Recipes · Cooking"
+    },
+    {
+      "title": "One square, three centuries",
+      "deck": "Build a walking route around a single public space.",
+      "topics": [
+        "Destinations",
+        "City Guides",
+        "Architecture"
+      ],
+      "section": "Destinations · City Guides"
+    },
+    {
+      "title": "The timestamp behind a headline",
+      "deck": "How to follow a developing election story across time zones.",
+      "topics": [
+        "World News",
+        "Politics",
+        "Breaking Headlines"
+      ],
+      "section": "World News · Politics"
+    },
+    {
+      "title": "A small test before a big demo",
+      "deck": "Find out whether a prototype can handle a question it cannot answer.",
+      "topics": [
+        "AI",
+        "Software Development",
+        "Startups"
+      ],
+      "section": "AI · Software Development"
+    },
+    {
+      "title": "Why a city can keep yesterday’s heat",
+      "deck": "The warmest part of a summer walk can change after sunset.",
+      "topics": [
+        "Space",
+        "Environment",
+        "Climate"
+      ],
+      "section": "Space · Environment"
+    },
+    {
+      "title": "The apartment with the cheaper commute",
+      "deck": "Compare two rents using the cost of an ordinary month.",
+      "topics": [
+        "Personal Finance",
+        "Real Estate"
+      ],
+      "section": "Personal Finance · Real Estate"
+    },
+    {
+      "title": "The scene that changes with the sound",
+      "deck": "Rewatch a favorite scene and listen for the invisible cut.",
+      "topics": [
+        "Movies",
+        "TV",
+        "Music"
+      ],
+      "section": "Movies · TV"
+    },
+    {
+      "title": "The color that changes rooms",
+      "deck": "Before buying paint, borrow a trick from a fitting room.",
+      "topics": [
+        "Fashion",
+        "Design",
+        "Home & Garden"
+      ],
+      "section": "Fashion · Design"
+    },
+    {
+      "title": "Atlantic • Reading a switch",
+      "deck": "Boston Celtics, Brooklyn Nets, New York Knicks, Philadelphia 76ers and Toronto Raptors.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA"
+    },
+    {
+      "title": "Central • The invisible box-out",
+      "deck": "Chicago Bulls, Cleveland Cavaliers, Detroit Pistons, Indiana Pacers and Milwaukee Bucks.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA"
+    },
+    {
+      "title": "Southeast • The corner decision",
+      "deck": "Atlanta Hawks, Charlotte Hornets, Miami Heat, Orlando Magic and Washington Wizards.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA"
+    },
+    {
+      "title": "Northwest • Measuring pace",
+      "deck": "Denver Nuggets, Minnesota Timberwolves, Oklahoma City Thunder, Portland Trail Blazers and Utah Jazz.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA"
+    },
+    {
+      "title": "Pacific • The second screen",
+      "deck": "Golden State Warriors, LA Clippers, Los Angeles Lakers, Phoenix Suns and Sacramento Kings.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA"
+    },
+    {
+      "title": "Southwest • Count the runners",
+      "deck": "Dallas Mavericks, Houston Rockets, Memphis Grizzlies, New Orleans Pelicans and San Antonio Spurs.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA"
+    },
+    {
+      "title": "How much room does a possession have?",
+      "deck": "Compare the spacing in a WNBA game with an international game.",
+      "topics": [
+        "Basketball",
+        "WNBA"
+      ],
+      "section": "Basketball · WNBA"
+    },
+    {
+      "title": "The first five seconds after a turnover",
+      "deck": "Watch how a team changes direction in soccer and American football.",
+      "topics": [
+        "Football",
+        "Soccer",
+        "Fitness"
+      ],
+      "section": "Football · Soccer"
+    },
+    {
+      "title": "Where the feet go after the shot",
+      "deck": "A boxing round and a tennis rally both reward a good recovery position.",
+      "topics": [
+        "Combat Sports",
+        "Tennis"
+      ],
+      "section": "Combat Sports · Tennis"
+    },
+    {
+      "title": "What a city budget actually bought",
+      "deck": "Follow a public project from an announcement to a completed street.",
+      "topics": [
+        "Local News",
+        "Philippines"
+      ],
+      "section": "Local News · Philippines"
+    },
+    {
+      "title": "When a risk gets cut in half",
+      "deck": "Two ways of describing the same result can feel very different.",
+      "topics": [
+        "Health",
+        "Medicine",
+        "Psychology"
+      ],
+      "section": "Health · Medicine"
+    },
+    {
+      "title": "An ordinary shard with an address",
+      "deck": "Why an excavation records the ground around a find.",
+      "topics": [
+        "Archaeology"
+      ],
+      "section": "Archaeology"
+    },
+    {
+      "title": "Why the index rose when most shares fell",
+      "deck": "Three imaginary companies explain a market headline.",
+      "topics": [
+        "Investing",
+        "Markets"
+      ],
+      "section": "Investing · Markets"
+    },
+    {
+      "title": "A meeting with a decision at the end",
+      "deck": "Turn a small business experiment into a useful conversation.",
+      "topics": [
+        "Leadership",
+        "Entrepreneurship"
+      ],
+      "section": "Leadership · Entrepreneurship"
+    },
+    {
+      "title": "Who actually wrote the memoir?",
+      "deck": "The title page can tell you more than the cover.",
+      "topics": [
+        "Celebrities",
+        "Books"
+      ],
+      "section": "Celebrities · Books"
+    },
+    {
+      "title": "A family portrait without faces",
+      "deck": "An afternoon photo project built from everyday objects.",
+      "topics": [
+        "Parenting",
+        "Photography"
+      ],
+      "section": "Parenting · Photography"
+    },
+    {
+      "title": "How to read a tasting note",
+      "deck": "Translate the language of a restaurant menu into a useful question.",
+      "topics": [
+        "Restaurants",
+        "Wine",
+        "Coffee"
+      ],
+      "section": "Restaurants · Wine"
+    },
+    {
+      "title": "A photo walk with a turnaround time",
+      "deck": "Build a short trail itinerary around daylight and the return trip.",
+      "topics": [
+        "Adventure Travel",
+        "Travel Photography"
+      ],
+      "section": "Adventure Travel · Travel Photography"
+    },
+    {
+      "title": "The fare after the extras",
+      "deck": "Build a door-to-door comparison before booking.",
+      "topics": [
+        "Airlines"
+      ],
+      "section": "Airlines"
+    },
+    {
+      "title": "The four minutes that decided a title",
+      "deck": "Cleveland and Golden State were tied at 89. Three very different decisions in Game 7 of the 2016 NBA Finals explain how the tie finally broke.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA",
+      "part": 1,
+      "series": "The four minutes that decided a title"
+    },
+    {
+      "title": "How Irving chose his defender",
+      "deck": "With the game still tied, Cleveland spent part of the shot clock arranging a one-on-one.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA",
+      "part": 2,
+      "series": "The four minutes that decided a title"
+    },
+    {
+      "title": "The switch the Warriors wanted",
+      "deck": "On the next possession, Golden State got its preferred matchup too. Kevin Love had to stay in front of Curry.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA",
+      "part": 3,
+      "series": "The four minutes that decided a title"
+    },
+    {
+      "title": "A pot of beans, three dinners",
+      "deck": "One inexpensive pot of white beans becomes a lemony supper, a crisp skillet and a velvety soup. The trick is knowing exactly when to stop cooking.",
+      "topics": [
+        "Cooking",
+        "Recipes",
+        "Healthy Eating"
+      ],
+      "section": "Cooking · Recipes",
+      "part": 1,
+      "series": "A pot of beans, three dinners"
+    },
+    {
+      "title": "Listen for the sizzle to change",
+      "deck": "Dinner two is all about the skin. A wet bean steams. A dry one gets a crackly edge that holds up beside a sharp salad.",
+      "topics": [
+        "Cooking",
+        "Recipes",
+        "Healthy Eating"
+      ],
+      "section": "Cooking · Recipes",
+      "part": 2,
+      "series": "A pot of beans, three dinners"
+    },
+    {
+      "title": "The soup needs a little resistance",
+      "deck": "On the third night, the same beans do two jobs. Half thicken the broth and half give the spoon something to find.",
+      "topics": [
+        "Cooking",
+        "Recipes",
+        "Healthy Eating"
+      ],
+      "section": "Cooking · Recipes",
+      "part": 3,
+      "series": "A pot of beans, three dinners"
+    },
+    {
+      "title": "Lisbon in three frames",
+      "deck": "From the river to Rossio, a walk through the rebuilt city doubles as a photography assignment. A phone camera is enough.",
+      "topics": [
+        "Travel Photography",
+        "Destinations",
+        "City Guides"
+      ],
+      "section": "Travel Photography · Destinations",
+      "part": 1,
+      "series": "Lisbon in three frames"
+    },
+    {
+      "title": "A street rebuilt with a ruler",
+      "deck": "Walk north under the arch and look down one of the cross streets. Here the city’s history shows up in repeating windows.",
+      "topics": [
+        "Travel Photography",
+        "Destinations",
+        "City Guides"
+      ],
+      "section": "Travel Photography · Destinations",
+      "part": 2,
+      "series": "Lisbon in three frames"
+    },
+    {
+      "title": "Wait for a footstep in Rossio",
+      "deck": "The final picture needs a moving subject. The square supplies the stage with its waves of black and white stone.",
+      "topics": [
+        "Travel Photography",
+        "Destinations",
+        "City Guides"
+      ],
+      "section": "Travel Photography · Destinations",
+      "part": 3,
+      "series": "Lisbon in three frames"
+    },
+    {
+      "title": "The apartment that costs a Saturday",
+      "deck": "A shorter commute looks like a bargain until you price the move. Here’s a worked example in pesos you can adapt to your own city.",
+      "topics": [
+        "Personal Finance",
+        "Real Estate"
+      ],
+      "section": "Personal Finance · Real Estate",
+      "part": 1,
+      "series": "The apartment that costs a Saturday"
+    },
+    {
+      "title": "The cash you need on day one",
+      "deck": "Rent is a monthly number. Getting the keys can be a much larger, one-day event.",
+      "topics": [
+        "Personal Finance",
+        "Real Estate"
+      ],
+      "section": "Personal Finance · Real Estate",
+      "part": 2,
+      "series": "The apartment that costs a Saturday"
+    },
+    {
+      "title": "Put the hours back on the calendar",
+      "deck": "The closer home gives you time as well as a different bill. Here’s how to decide what that time is worth to you.",
+      "topics": [
+        "Personal Finance",
+        "Real Estate"
+      ],
+      "section": "Personal Finance · Real Estate",
+      "part": 3,
+      "series": "The apartment that costs a Saturday"
+    }
+  ]
+};
 const library=[guide,...issues];
 const bundled=JSON.parse($('contents').textContent);
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -250,7 +656,7 @@ function render(){
   $('sample').hidden=!sample||!browse;if(sample)$('sample').href=address(sample);$('hero').hidden=!browse;
   if(browse)$('hero').innerHTML='<a class="hero" href="'+address(main)+'"><img alt="'+esc(main.caption)+'" src="'+main.cover+'"><article><div class="tag">'+esc(main.label)+' · '+main.date+'</div><h2>'+esc(main.title)+'</h2><p>'+esc(main.deck)+'</p><span class="action">'+(state.page?'Continue on page '+(state.page+1):'Read latest issue')+' <span aria-hidden="true">→</span></span></article></a>';
   const entries=[];
-  if(browse)entries.push('<a class="story" href="'+address(guide)+'"><div class="tag">Field Guide</div><h3>Explore all nine sections</h3><p>'+guide.stories.length+' short reads · Open guide →</p></a>');
+  if(browse)entries.push('<a class="story" href="'+address(guide,guide.stories.findIndex(a=>a.part===1))+'"><div class="tag">Field Guide</div><h3>Explore all nine sections</h3><p>'+guide.stories.length+' pages · 4 features · Open guide →</p></a>');
   let qty=0;
   for(const issue of library){
     const st=read(issue.key), page=st.page||0;
@@ -259,13 +665,22 @@ function render(){
       entries.push('<a class="card" href="'+address(issue)+'"><img src="'+issue.cover+'" alt="'+esc(issue.caption)+'"><div class="tag">'+esc(issue.label)+'</div><h3>'+esc(issue.title)+'</h3><p>'+issue.date+' · '+(st.page?'Page '+(page+1):issue.stories.length+' pages')+'</p></a>');
       continue;
     }
-    issue.stories.forEach((article,i)=>{
+    // Keep original page numbers for bookmarks and progress. Group features only when browsing.
+    const grouped=issue===guide&&view!=='saved'&&view!=='resume';
+    const order=issue.stories.map((_,i)=>i);
+    if(grouped)order.sort((a,b)=>Number(!!issue.stories[b].part)-Number(!!issue.stories[a].part));
+    order.forEach(i=>{
+      const article=issue.stories[i];
+      if(grouped&&article.part>1)return;
       const tags=[...(storyTags.get(article)||[])];
       if(feed&&!(exploring&&tags.length)&&!tags.some(tag=>favorites.has(tag)))return;
       if(view==='saved'&&!st.marks?.includes(i))return;
       if(view==='resume'&&(!st.opened||page!==i))return;
-      if(search&&![article.title,article.section,article.deck,issue.label,issue.date,...tags].join(' ').toLocaleLowerCase().includes(search))return;
-      entries.push('<a class="story" href="'+address(issue,i)+'"><div class="tag">'+esc(issue.label)+' · '+esc(article.section)+' · '+(i+1)+'</div><h3>'+esc(article.title)+'</h3><p>'+esc(article.deck)+'</p></a>');qty++;
+      const feature=grouped&&article.part===1;
+      const parts=feature?issue.stories.slice(i,i+3):[article];
+      if(search&&!parts.some(p=>[p.title,p.section,p.deck,issue.label,issue.date,...tags].join(' ').toLocaleLowerCase().includes(search)))return;
+      const label=feature?'3-page feature':article.part?'Part '+article.part+' of 3':i+1;
+      entries.push('<a class="story" href="'+address(issue,i)+'"><div class="tag">'+esc(issue.label)+' · '+esc(article.section)+' · '+label+'</div><h3>'+esc(article.title)+'</h3><p>'+esc(article.deck)+'</p></a>');qty++;
     });
   }
   $('total').textContent=browse?issues.filter(i=>!i.sample).length+' issues':qty+(qty===1?' story':' stories');

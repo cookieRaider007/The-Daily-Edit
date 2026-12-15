@@ -12,12 +12,628 @@ body{overflow-x:clip}#stage{position:relative;isolation:isolate;max-width:1120px
 .workbox .proofslot{grid-template-columns:minmax(72px,6em) minmax(0,1fr)}.workbox .proofslot select{min-width:0;width:100%}html.dark #backGrad stop:nth-child(1){stop-color:#38494b}html.dark #backGrad stop:nth-child(2){stop-color:#506063}html.dark #backGrad stop:nth-child(3){stop-color:#778687}html.dark #backGrad stop:nth-child(4){stop-color:#516165}html.dark #backGrad stop:nth-child(5){stop-color:#293a3d}html.dark #foldFace{stroke:#738184}@media(max-width:359px){.workbox .proofslot{grid-template-columns:5.4em minmax(0,1fr);gap:5px}}html{--accent:#762d5b;--nav:#25172c;--soft:#f4e6e9;--paper:#fff8f2;--outside:#eadde7}html.dark{--accent:#ffb4d1;--nav:#211422;--soft:#432d43;--paper:#2e1d31;--outside:#170f1a}
 .cover-grid .photoimg{border-radius:3px}.cover-grid .headline{color:var(--accent)}.wide-photo .feature{max-width:870px;margin:auto}.cover-grid .cover-photo img{max-height:460px;object-fit:contain}.corner{width:46px;height:46px}.corner::after{width:23px;height:23px}
 html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#dee7e1}html.dark{--accent:#8ee0cc;--nav:#112626;--soft:#253c38;--paper:#182322;--outside:#101818} .top #library{font:700 16px Georgia,serif;border:none;padding:4px 1px;white-space:nowrap;margin-right:auto}.top .navinner{gap:5px}@media(max-width:365px){.top #library{font-size:14px}.top .navinner button{font-size:12px;padding:5px 6px}} .sampleBody{max-width:680px;margin:clamp(18px,5vw,64px) auto}.sampleBody .headline{font-size:clamp(40px,8vw,80px);line-height:1.02;margin:.22em 0}.sampleBody .deck{border-bottom:2px solid var(--accent);padding-bottom:20px;margin-bottom:24px}.sampleBody .kicker{display:inline-block;background:#fbd181;color:#103733;padding:6px 10px}
+.series{display:flex;align-items:center;gap:7px;margin:18px 0;color:var(--accent);font:700 13px system-ui}
+.series span{flex:1;border-bottom:4px solid var(--line)}
+.series .read{border-color:currentColor}
+.sampleBody{overflow-wrap:anywhere}
+.sampleBody details,.numbers{padding:16px;background:var(--soft);margin:22px 0;border-left:4px solid var(--accent);font:1rem/1.55 system-ui}
+.sampleBody summary{cursor:pointer;font-weight:bold}
+.sampleBody details p{margin:.7em 0 0}
+.sampleBody a{font:14px system-ui;color:var(--accent)}
+.sampleBody .jump{display:block;text-align:left;width:100%;background:var(--nav);color:var(--navink);white-space:normal;padding:16px;margin:20px 0;font:600 16px/1.4 system-ui}
+.numbers input{width:100%;accent-color:var(--accent);min-height:32px}
+.numbers output{display:block;margin-top:10px;font-weight:bold}
 </style></head><body>
 <header class="top"><div class="navinner"><button class="brand" id="library" aria-label="Back to library">← Library</button><button id="bookmark" aria-pressed="false">Bookmark</button><button id="prefs">Reading tools</button></div></header>
 <div id="stage"><div id="peek" class="paper" inert aria-hidden="true" hidden></div><main id="paper" class="paper" aria-label="Magazine page" tabindex="-1"><h1>Field Guide</h1></main><svg id="fold" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="castGrad" gradientUnits="userSpaceOnUse"><stop stop-color="#18272b" stop-opacity=".56"/><stop offset=".36" stop-color="#203336" stop-opacity=".26"/><stop offset="1" stop-color="#273e43" stop-opacity="0"/></linearGradient><linearGradient id="backGrad" gradientUnits="userSpaceOnUse"><stop stop-color="#d3c9b5"/><stop offset=".36" stop-color="#e6dfce"/><stop offset=".70" stop-color="#fffaf0"/><stop offset=".91" stop-color="#d9d3c5"/><stop offset="1" stop-color="#857e74"/></linearGradient></defs><polygon id="castFace" fill="url(#castGrad)"/><polygon id="foldFace" fill="url(#backGrad)" stroke="#9e998e" stroke-opacity=".55" stroke-width=".6"/></svg><span class="corner" id="forwardGrip" aria-hidden="true"></span><span class="corner" id="backGrip" aria-hidden="true"></span></div>
 <nav class="bottom" aria-label="Page navigation"><div class="controls"><button id="prev" aria-label="Previous page">← Prev</button><label for="toc" class="sr">Contents · Jump to page</label><select id="toc"></select><span class="pagecount" id="count" aria-live="polite"></span><button id="next" aria-label="Next page">Next →</button></div></nav>
 <dialog id="toolsBox"><header><h2>Reading tools</h2><button id="closeTools" aria-label="Close reading tools">Close</button></header><div class="setrow"><span>Appearance</span><button id="theme" aria-pressed="false">Dark mode</button></div><div class="setrow"><span>Article text</span><div><button id="smaller" aria-label="Decrease article text">A−</button> <button id="larger" aria-label="Increase article text">A+</button></div></div><div class="setrow"><span>Reading view</span><button id="full">Fullscreen</button></div><label for="saved">Bookmarked pages</label><select id="saved"></select><p class="small">Lift the lower right corner to turn forward, or the lower left to go back. You can also swipe horizontally across the page. Release a short, slow drag to put the sheet back. Scroll vertically to read, or use the contents menu, arrow keys and page buttons. Open this issue again to resume. Your browser keeps your place, notes and bookmarks on this device. Source links open online.</p><p id="msg" role="status"></p></dialog>
-<script id="issue" type="application/json">{"pages": [{"title": "The NBA in six neighborhoods", "deck": "Thirty teams, two conferences and a way to find a second team to watch.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA", "body": ["The East and West each have three divisions. Start with one matchup in each conference. Watch how both teams defend a high screen, then compare the shots they give up. The next six pages list every team with a different viewing challenge for each division.", "Division names help you locate teams. For the playoff picture, compare records across the whole conference. The top six in each conference qualify directly and teams seven through ten enter the play-in under the current format."]}, {"title": "A bright bowl from the pantry", "deck": "Chickpeas, lemon and a little patience turn into a ten-minute lunch.", "topics": ["Recipes", "Cooking", "Healthy Eating"], "section": "Recipes · Cooking", "body": ["For two, drain and rinse a 400 g can of chickpeas. Mash a third with a fork. Stir in a tablespoon each of olive oil and lemon juice. The mashed beans hold the dressing without drowning the crunch.", "Fold in the remaining beans, a diced cucumber and a handful of chopped parsley. Taste before salting. Serve on whole-grain toast. If you’re packing lunch, keep the toast separate until you eat."]}, {"title": "One square, three centuries", "deck": "Build a walking route around a single public space.", "topics": ["Destinations", "City Guides", "Architecture"], "section": "Destinations · City Guides", "body": ["Try Lisbon’s Praça do Comércio. Start on the river side and look through the arch toward the street grid. The rebuilt downtown took shape after the 1755 earthquake. Follow one street inland, then turn to look back at how the arch frames the water.", "Use the same trick anywhere. Pick a market or square, find a historic map in the local library collection and match three corners to today’s streets. Save an offline map and mark an accessible return route."]}, {"title": "The timestamp behind a headline", "deck": "How to follow a developing election story across time zones.", "topics": ["World News", "Politics", "Breaking Headlines"], "section": "World News · Politics", "body": ["Separate the time a report appeared from the time the event happened. Write down both with their time zones. An older clip uploaded today can look like a new development.", "Look for the election authority’s latest count and its definition of the denominator. Half the precincts reporting can represent far fewer than half the voters. Keep projections, unofficial counts and certified results in separate columns."]}, {"title": "A small test before a big demo", "deck": "Find out whether a prototype can handle a question it cannot answer.", "topics": ["AI", "Software Development", "Startups"], "section": "AI · Software Development", "body": ["Build a test set from invented customer questions. Include one answer in the manual, one absent from it and one with an ambiguous date. Write the acceptable outcomes before trying the assistant.", "Change a single policy in your test manual. Run the same questions again. A stale answer can reveal a caching problem. A confident answer for the missing policy tells you the product needs a clearer handoff to a person."]}, {"title": "Why a city can keep yesterday’s heat", "deck": "The warmest part of a summer walk can change after sunset.", "topics": ["Space", "Environment", "Climate"], "section": "Space · Environment", "body": ["Pavement and buildings absorb energy during the day and release it after the sun goes down. Trees shade surfaces and cool the air as water evaporates from leaves. A satellite’s surface temperature map therefore answers a different question from a weather station’s air thermometer.", "Compare public thermal images of a park and nearby streets taken at the same hour. Check the image date, cloud cover and units. One hot evening illustrates a mechanism. A climate trend takes years of comparable observations."]}, {"title": "The apartment with the cheaper commute", "deck": "Compare two rents using the cost of an ordinary month.", "topics": ["Personal Finance", "Real Estate"], "section": "Personal Finance · Real Estate", "body": ["Imagine one apartment costs 950 a month with a 6 round-trip fare. Another costs 1,030 with a 1 fare. At 20 commuting days their totals are 1,070 and 1,050. At eight days the cheaper rent wins.", "Divide the 80 difference in rent by the 5 saved per trip. The break-even point is 16 days. List deposits separately from monthly costs, then add utilities and your actual travel time."]}, {"title": "The scene that changes with the sound", "deck": "Rewatch a favorite scene and listen for the invisible cut.", "topics": ["Movies", "TV", "Music"], "section": "Movies · TV", "body": ["Pick a short transition from a busy street into a quiet room. Close your eyes on the second pass. Does the room arrive in your ears before it appears on screen? Editors call that early arrival a J-cut.", "When the old sound continues over the new picture, that’s an L-cut. Try the scene again with captions. Mark where a score enters and where it disappears. Silence can be the cue that tells you to pay attention."]}, {"title": "The color that changes rooms", "deck": "Before buying paint, borrow a trick from a fitting room.", "topics": ["Fashion", "Design", "Home & Garden"], "section": "Fashion · Design", "body": ["Place a fabric swatch beside a large paint sample on the actual wall. Look in morning daylight and under the evening lamp. Different pigments can look nearly identical under one light and separate under another.", "Move both samples beside the floor and curtains. Surrounding colors affect perception too. Keep a white card in view and make your choice in the lighting you use most often."]}, {"title": "Atlantic • Reading a switch", "deck": "Boston Celtics, Brooklyn Nets, New York Knicks, Philadelphia 76ers and Toronto Raptors.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA", "body": ["Track the two defenders in a high pick-and-roll. If they exchange assignments, watch where the screener goes. A quick seal against a smaller guard can be more valuable than a dribble matchup on the perimeter.", "Count the next three switches. How many turn into a post touch, a drive or a reset? The outcome begins with the pass the offense can actually make."]}, {"title": "Central • The invisible box-out", "deck": "Chicago Bulls, Cleveland Cavaliers, Detroit Pistons, Indiana Pacers and Milwaukee Bucks.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA", "body": ["On a missed shot, follow the player between the rim and the opponent’s best rebounder. Holding that space can free a teammate to collect the ball. The rebound goes to one player in the box score, but two made it possible.", "Compare the offensive rebounds with the opponent’s defensive rebounds. Eight offensive boards in 32 chances is 25 percent. The same eight in 40 chances is 20 percent."]}, {"title": "Southeast • The corner decision", "deck": "Atlanta Hawks, Charlotte Hornets, Miami Heat, Orlando Magic and Washington Wizards.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA", "body": ["Look away from the dribbler on a baseline drive. The weak-side corner defender can help at the rim or stay attached to the shooter. The teammate one pass away often has to cover both choices for a second.", "Pause when the driver picks up the ball. Predict whether the next pass goes to the corner or up to the wing. Replay and watch which defender moved first."]}, {"title": "Northwest • Measuring pace", "deck": "Denver Nuggets, Minnesota Timberwolves, Oklahoma City Thunder, Portland Trail Blazers and Utah Jazz.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA", "body": ["Two teams can score 110 and play completely different games. Over 100 possessions, 110 points is an offensive rating of 110. Over 95 possessions, the same score is about 115.8 points per 100.", "When comparing teams, put possessions beside points. An offensive rebound extends the possession. It creates another shot without giving the other team a turn."]}, {"title": "Pacific • The second screen", "deck": "Golden State Warriors, LA Clippers, Los Angeles Lakers, Phoenix Suns and Sacramento Kings.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA", "body": ["Watch the screener when the ball handler rejects a pick. A quick turn can set a second screen from the opposite angle. A defender already leaning toward the first path has to change direction twice.", "Track where the big defender stands on the second action. Moving a single step toward the ball can open a pass behind the defense."]}, {"title": "Southwest • Count the runners", "deck": "Dallas Mavericks, Houston Rockets, Memphis Grizzlies, New Orleans Pelicans and San Antonio Spurs.", "topics": ["Basketball", "NBA"], "section": "Basketball · NBA", "body": ["After a change of possession, pause when the ball crosses half court. Count attackers and defenders between the ball and the rim. A three-on-two can disappear if two runners fill the same lane.", "Follow the last attacker into the picture. A trailing shooter sometimes gets the clearest look because the first defenders had to protect the basket."]}, {"title": "How much room does a possession have?", "deck": "Compare the spacing in a WNBA game with an international game.", "topics": ["Basketball", "WNBA"], "section": "Basketball · WNBA", "body": ["Under WNBA rules a defender cannot simply wait in the lane indefinitely without actively guarding someone. FIBA rules have no equivalent defensive three-second restriction. Watch where the help defender waits before a drive.", "Pick a possession with a shooter in each corner. Look for the moment a cutter makes a defender turn away from the ball. The same alignment can produce a different opening under different rules."]}, {"title": "The first five seconds after a turnover", "deck": "Watch how a team changes direction in soccer and American football.", "topics": ["Football", "Soccer", "Fitness"], "section": "Football · Soccer", "body": ["In soccer, follow the nearest three players after a lost pass. One may pressure the ball while the others close passing lanes. On an interception in American football, the former offense has to cover the return immediately.", "Compare how long the players sprint before slowing to reposition. Repeated acceleration and recovery help explain why match fitness involves more than distance covered."]}, {"title": "Where the feet go after the shot", "deck": "A boxing round and a tennis rally both reward a good recovery position.", "topics": ["Combat Sports", "Tennis"], "section": "Combat Sports · Tennis", "body": ["In a tennis replay, freeze the picture after a wide forehand. Draw an imaginary angle between the opponent’s possible replies. The player’s recovery spot may sit well away from the center mark.", "Watch a boxer reset after a combination. Look at the position of the feet before the next exchange. In both sports, count the extra steps needed when the athlete finishes off balance."]}, {"title": "What a city budget actually bought", "deck": "Follow a public project from an announcement to a completed street.", "topics": ["Local News", "Philippines"], "section": "Local News · Philippines", "body": ["For a Philippine local project, start with the local government’s annual investment program and procurement notices on PhilGEPS. Match the project name, location and contract reference. A budget allocation and a signed contract describe different stages.", "Compare the scope quoted in an award notice with the completion report. Check whether drainage, resurfacing and lighting are in separate contracts before drawing conclusions about a price difference."]}, {"title": "When a risk gets cut in half", "deck": "Two ways of describing the same result can feel very different.", "topics": ["Health", "Medicine", "Psychology"], "section": "Health · Medicine", "body": ["In a hypothetical study, 2 out of 100 people in one group experience an outcome compared with 1 in 100 in another. That is a 50 percent relative reduction and a one percentage point absolute reduction.", "Look for the baseline risk, the number of participants and the follow-up period. Try rewriting the headline using the same denominator for both groups. That quick exercise makes the framing easier to see."]}, {"title": "An ordinary shard with an address", "deck": "Why an excavation records the ground around a find.", "topics": ["Archaeology"], "section": "Archaeology", "body": ["A fragment of pottery can suggest a manufacturing tradition. Its position beside a hearth, inside a sealed floor layer or in recently disturbed soil changes the question it can answer. Archaeologists record that surrounding context before lifting it.", "At a museum, find two objects with similar dates. Which label tells you where the object was found and what was nearby? A gap in the label is a good question for the curator."]}, {"title": "Why the index rose when most shares fell", "deck": "Three imaginary companies explain a market headline.", "topics": ["Investing", "Markets"], "section": "Investing · Markets", "body": ["Give one company 80 percent of an index and the other two 10 percent each. If the large company rises 5 percent and both smaller ones fall 5 percent, the weighted index still gains 3 percent.", "With equal weights the same moves produce a loss of about 1.67 percent. Check the weighting method and the share of companies advancing before interpreting the headline."]}, {"title": "A meeting with a decision at the end", "deck": "Turn a small business experiment into a useful conversation.", "topics": ["Leadership", "Entrepreneurship"], "section": "Leadership · Entrepreneurship", "body": ["Before launching a weekend stall, agree on the decision you want to make on Monday. Write down the minimum margin after ingredients, transport and paid hours. Assign one person to count unsold stock.", "At the review, let the person closest to the work speak first. Compare the result with the threshold and record what you will change next time. A busy stall can still lose money."]}, {"title": "Who actually wrote the memoir?", "deck": "The title page can tell you more than the cover.", "topics": ["Celebrities", "Books"], "section": "Celebrities · Books", "body": ["Compare the cover credit with the full title page and acknowledgments. A collaborator may interview the subject, reconstruct a timeline or shape the narrative voice. The precise division of work varies.", "Find a published interview about the writing process. Compare one anecdote across the interview and book. Notice where the author adds context, compresses time or signals uncertainty."]}, {"title": "A family portrait without faces", "deck": "An afternoon photo project built from everyday objects.", "topics": ["Parenting", "Photography"], "section": "Parenting · Photography", "body": ["Ask each family member to pick an object that reminds them of home. Photograph the objects beside a window on the same plain background. Keep the camera height consistent so the pictures form a set.", "Let each person dictate a one-sentence caption. Print the pictures or keep a private album. Check for names, addresses and reflections before anyone shares a frame."]}, {"title": "How to read a tasting note", "deck": "Translate the language of a restaurant menu into a useful question.", "topics": ["Restaurants", "Wine", "Coffee"], "section": "Restaurants · Wine", "body": ["A coffee described as peachy may simply smell like ripe fruit. A wine described as dry can still have fruity aromas. Ask whether the description refers to aroma, sweetness, acidity or an added ingredient.", "Try the distinction with two unsweetened coffees. Smell each first, then taste them warm and again as they cool. Write one word for aroma and another for texture."]}, {"title": "A photo walk with a turnaround time", "deck": "Build a short trail itinerary around daylight and the return trip.", "topics": ["Adventure Travel", "Travel Photography"], "section": "Adventure Travel · Travel Photography", "body": ["Check official route closures, local weather and the time of sunset. Work backward from a safe return time, allowing for slower terrain and an extra buffer. Save the map offline and share the route with someone you trust.", "Choose three pictures before setting out. Try a wide view, a detail and a foreground silhouette. When the turnaround time arrives, leave the last shot for another day."]}, {"title": "The fare after the extras", "deck": "Build a door-to-door comparison before booking.", "topics": ["Airlines"], "section": "Airlines", "body": ["Add the baggage you actually need in each direction, airport transfers and any compulsory fees. Check which carrier operates each leg because cabin limits may differ.", "Compare arrival times with the last affordable train or bus. An inexpensive late flight can cost more once it requires a taxi. Save the fare rules with the booking so you can find them offline."]}]}</script><script>
+<script id="issue" type="application/json">{
+  "pages": [
+    {
+      "title": "The NBA in six neighborhoods",
+      "deck": "Thirty teams, two conferences and a way to find a second team to watch.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA",
+      "body": [
+        "The East and West each have three divisions. Start with one matchup in each conference. Watch how both teams defend a high screen, then compare the shots they give up. The next six pages list every team with a different viewing challenge for each division.",
+        "Division names help you locate teams. For the playoff picture, compare records across the whole conference. The top six in each conference qualify directly and teams seven through ten enter the play-in under the current format."
+      ]
+    },
+    {
+      "title": "A bright bowl from the pantry",
+      "deck": "Chickpeas, lemon and a little patience turn into a ten-minute lunch.",
+      "topics": [
+        "Recipes",
+        "Cooking",
+        "Healthy Eating"
+      ],
+      "section": "Recipes · Cooking",
+      "body": [
+        "For two, drain and rinse a 400 g can of chickpeas. Mash a third with a fork. Stir in a tablespoon each of olive oil and lemon juice. The mashed beans hold the dressing without drowning the crunch.",
+        "Fold in the remaining beans, a diced cucumber and a handful of chopped parsley. Taste before salting. Serve on whole-grain toast. If you’re packing lunch, keep the toast separate until you eat."
+      ]
+    },
+    {
+      "title": "One square, three centuries",
+      "deck": "Build a walking route around a single public space.",
+      "topics": [
+        "Destinations",
+        "City Guides",
+        "Architecture"
+      ],
+      "section": "Destinations · City Guides",
+      "body": [
+        "Try Lisbon’s Praça do Comércio. Start on the river side and look through the arch toward the street grid. The rebuilt downtown took shape after the 1755 earthquake. Follow one street inland, then turn to look back at how the arch frames the water.",
+        "Use the same trick anywhere. Pick a market or square, find a historic map in the local library collection and match three corners to today’s streets. Save an offline map and mark an accessible return route."
+      ]
+    },
+    {
+      "title": "The timestamp behind a headline",
+      "deck": "How to follow a developing election story across time zones.",
+      "topics": [
+        "World News",
+        "Politics",
+        "Breaking Headlines"
+      ],
+      "section": "World News · Politics",
+      "body": [
+        "Separate the time a report appeared from the time the event happened. Write down both with their time zones. An older clip uploaded today can look like a new development.",
+        "Look for the election authority’s latest count and its definition of the denominator. Half the precincts reporting can represent far fewer than half the voters. Keep projections, unofficial counts and certified results in separate columns."
+      ]
+    },
+    {
+      "title": "A small test before a big demo",
+      "deck": "Find out whether a prototype can handle a question it cannot answer.",
+      "topics": [
+        "AI",
+        "Software Development",
+        "Startups"
+      ],
+      "section": "AI · Software Development",
+      "body": [
+        "Build a test set from invented customer questions. Include one answer in the manual, one absent from it and one with an ambiguous date. Write the acceptable outcomes before trying the assistant.",
+        "Change a single policy in your test manual. Run the same questions again. A stale answer can reveal a caching problem. A confident answer for the missing policy tells you the product needs a clearer handoff to a person."
+      ]
+    },
+    {
+      "title": "Why a city can keep yesterday’s heat",
+      "deck": "The warmest part of a summer walk can change after sunset.",
+      "topics": [
+        "Space",
+        "Environment",
+        "Climate"
+      ],
+      "section": "Space · Environment",
+      "body": [
+        "Pavement and buildings absorb energy during the day and release it after the sun goes down. Trees shade surfaces and cool the air as water evaporates from leaves. A satellite’s surface temperature map therefore answers a different question from a weather station’s air thermometer.",
+        "Compare public thermal images of a park and nearby streets taken at the same hour. Check the image date, cloud cover and units. One hot evening illustrates a mechanism. A climate trend takes years of comparable observations."
+      ]
+    },
+    {
+      "title": "The apartment with the cheaper commute",
+      "deck": "Compare two rents using the cost of an ordinary month.",
+      "topics": [
+        "Personal Finance",
+        "Real Estate"
+      ],
+      "section": "Personal Finance · Real Estate",
+      "body": [
+        "Imagine one apartment costs 950 a month with a 6 round-trip fare. Another costs 1,030 with a 1 fare. At 20 commuting days their totals are 1,070 and 1,050. At eight days the cheaper rent wins.",
+        "Divide the 80 difference in rent by the 5 saved per trip. The break-even point is 16 days. List deposits separately from monthly costs, then add utilities and your actual travel time."
+      ]
+    },
+    {
+      "title": "The scene that changes with the sound",
+      "deck": "Rewatch a favorite scene and listen for the invisible cut.",
+      "topics": [
+        "Movies",
+        "TV",
+        "Music"
+      ],
+      "section": "Movies · TV",
+      "body": [
+        "Pick a short transition from a busy street into a quiet room. Close your eyes on the second pass. Does the room arrive in your ears before it appears on screen? Editors call that early arrival a J-cut.",
+        "When the old sound continues over the new picture, that’s an L-cut. Try the scene again with captions. Mark where a score enters and where it disappears. Silence can be the cue that tells you to pay attention."
+      ]
+    },
+    {
+      "title": "The color that changes rooms",
+      "deck": "Before buying paint, borrow a trick from a fitting room.",
+      "topics": [
+        "Fashion",
+        "Design",
+        "Home & Garden"
+      ],
+      "section": "Fashion · Design",
+      "body": [
+        "Place a fabric swatch beside a large paint sample on the actual wall. Look in morning daylight and under the evening lamp. Different pigments can look nearly identical under one light and separate under another.",
+        "Move both samples beside the floor and curtains. Surrounding colors affect perception too. Keep a white card in view and make your choice in the lighting you use most often."
+      ]
+    },
+    {
+      "title": "Atlantic • Reading a switch",
+      "deck": "Boston Celtics, Brooklyn Nets, New York Knicks, Philadelphia 76ers and Toronto Raptors.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA",
+      "body": [
+        "Track the two defenders in a high pick-and-roll. If they exchange assignments, watch where the screener goes. A quick seal against a smaller guard can be more valuable than a dribble matchup on the perimeter.",
+        "Count the next three switches. How many turn into a post touch, a drive or a reset? The outcome begins with the pass the offense can actually make."
+      ]
+    },
+    {
+      "title": "Central • The invisible box-out",
+      "deck": "Chicago Bulls, Cleveland Cavaliers, Detroit Pistons, Indiana Pacers and Milwaukee Bucks.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA",
+      "body": [
+        "On a missed shot, follow the player between the rim and the opponent’s best rebounder. Holding that space can free a teammate to collect the ball. The rebound goes to one player in the box score, but two made it possible.",
+        "Compare the offensive rebounds with the opponent’s defensive rebounds. Eight offensive boards in 32 chances is 25 percent. The same eight in 40 chances is 20 percent."
+      ]
+    },
+    {
+      "title": "Southeast • The corner decision",
+      "deck": "Atlanta Hawks, Charlotte Hornets, Miami Heat, Orlando Magic and Washington Wizards.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA",
+      "body": [
+        "Look away from the dribbler on a baseline drive. The weak-side corner defender can help at the rim or stay attached to the shooter. The teammate one pass away often has to cover both choices for a second.",
+        "Pause when the driver picks up the ball. Predict whether the next pass goes to the corner or up to the wing. Replay and watch which defender moved first."
+      ]
+    },
+    {
+      "title": "Northwest • Measuring pace",
+      "deck": "Denver Nuggets, Minnesota Timberwolves, Oklahoma City Thunder, Portland Trail Blazers and Utah Jazz.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA",
+      "body": [
+        "Two teams can score 110 and play completely different games. Over 100 possessions, 110 points is an offensive rating of 110. Over 95 possessions, the same score is about 115.8 points per 100.",
+        "When comparing teams, put possessions beside points. An offensive rebound extends the possession. It creates another shot without giving the other team a turn."
+      ]
+    },
+    {
+      "title": "Pacific • The second screen",
+      "deck": "Golden State Warriors, LA Clippers, Los Angeles Lakers, Phoenix Suns and Sacramento Kings.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA",
+      "body": [
+        "Watch the screener when the ball handler rejects a pick. A quick turn can set a second screen from the opposite angle. A defender already leaning toward the first path has to change direction twice.",
+        "Track where the big defender stands on the second action. Moving a single step toward the ball can open a pass behind the defense."
+      ]
+    },
+    {
+      "title": "Southwest • Count the runners",
+      "deck": "Dallas Mavericks, Houston Rockets, Memphis Grizzlies, New Orleans Pelicans and San Antonio Spurs.",
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA",
+      "body": [
+        "After a change of possession, pause when the ball crosses half court. Count attackers and defenders between the ball and the rim. A three-on-two can disappear if two runners fill the same lane.",
+        "Follow the last attacker into the picture. A trailing shooter sometimes gets the clearest look because the first defenders had to protect the basket."
+      ]
+    },
+    {
+      "title": "How much room does a possession have?",
+      "deck": "Compare the spacing in a WNBA game with an international game.",
+      "topics": [
+        "Basketball",
+        "WNBA"
+      ],
+      "section": "Basketball · WNBA",
+      "body": [
+        "Under WNBA rules a defender cannot simply wait in the lane indefinitely without actively guarding someone. FIBA rules have no equivalent defensive three-second restriction. Watch where the help defender waits before a drive.",
+        "Pick a possession with a shooter in each corner. Look for the moment a cutter makes a defender turn away from the ball. The same alignment can produce a different opening under different rules."
+      ]
+    },
+    {
+      "title": "The first five seconds after a turnover",
+      "deck": "Watch how a team changes direction in soccer and American football.",
+      "topics": [
+        "Football",
+        "Soccer",
+        "Fitness"
+      ],
+      "section": "Football · Soccer",
+      "body": [
+        "In soccer, follow the nearest three players after a lost pass. One may pressure the ball while the others close passing lanes. On an interception in American football, the former offense has to cover the return immediately.",
+        "Compare how long the players sprint before slowing to reposition. Repeated acceleration and recovery help explain why match fitness involves more than distance covered."
+      ]
+    },
+    {
+      "title": "Where the feet go after the shot",
+      "deck": "A boxing round and a tennis rally both reward a good recovery position.",
+      "topics": [
+        "Combat Sports",
+        "Tennis"
+      ],
+      "section": "Combat Sports · Tennis",
+      "body": [
+        "In a tennis replay, freeze the picture after a wide forehand. Draw an imaginary angle between the opponent’s possible replies. The player’s recovery spot may sit well away from the center mark.",
+        "Watch a boxer reset after a combination. Look at the position of the feet before the next exchange. In both sports, count the extra steps needed when the athlete finishes off balance."
+      ]
+    },
+    {
+      "title": "What a city budget actually bought",
+      "deck": "Follow a public project from an announcement to a completed street.",
+      "topics": [
+        "Local News",
+        "Philippines"
+      ],
+      "section": "Local News · Philippines",
+      "body": [
+        "For a Philippine local project, start with the local government’s annual investment program and procurement notices on PhilGEPS. Match the project name, location and contract reference. A budget allocation and a signed contract describe different stages.",
+        "Compare the scope quoted in an award notice with the completion report. Check whether drainage, resurfacing and lighting are in separate contracts before drawing conclusions about a price difference."
+      ]
+    },
+    {
+      "title": "When a risk gets cut in half",
+      "deck": "Two ways of describing the same result can feel very different.",
+      "topics": [
+        "Health",
+        "Medicine",
+        "Psychology"
+      ],
+      "section": "Health · Medicine",
+      "body": [
+        "In a hypothetical study, 2 out of 100 people in one group experience an outcome compared with 1 in 100 in another. That is a 50 percent relative reduction and a one percentage point absolute reduction.",
+        "Look for the baseline risk, the number of participants and the follow-up period. Try rewriting the headline using the same denominator for both groups. That quick exercise makes the framing easier to see."
+      ]
+    },
+    {
+      "title": "An ordinary shard with an address",
+      "deck": "Why an excavation records the ground around a find.",
+      "topics": [
+        "Archaeology"
+      ],
+      "section": "Archaeology",
+      "body": [
+        "A fragment of pottery can suggest a manufacturing tradition. Its position beside a hearth, inside a sealed floor layer or in recently disturbed soil changes the question it can answer. Archaeologists record that surrounding context before lifting it.",
+        "At a museum, find two objects with similar dates. Which label tells you where the object was found and what was nearby? A gap in the label is a good question for the curator."
+      ]
+    },
+    {
+      "title": "Why the index rose when most shares fell",
+      "deck": "Three imaginary companies explain a market headline.",
+      "topics": [
+        "Investing",
+        "Markets"
+      ],
+      "section": "Investing · Markets",
+      "body": [
+        "Give one company 80 percent of an index and the other two 10 percent each. If the large company rises 5 percent and both smaller ones fall 5 percent, the weighted index still gains 3 percent.",
+        "With equal weights the same moves produce a loss of about 1.67 percent. Check the weighting method and the share of companies advancing before interpreting the headline."
+      ]
+    },
+    {
+      "title": "A meeting with a decision at the end",
+      "deck": "Turn a small business experiment into a useful conversation.",
+      "topics": [
+        "Leadership",
+        "Entrepreneurship"
+      ],
+      "section": "Leadership · Entrepreneurship",
+      "body": [
+        "Before launching a weekend stall, agree on the decision you want to make on Monday. Write down the minimum margin after ingredients, transport and paid hours. Assign one person to count unsold stock.",
+        "At the review, let the person closest to the work speak first. Compare the result with the threshold and record what you will change next time. A busy stall can still lose money."
+      ]
+    },
+    {
+      "title": "Who actually wrote the memoir?",
+      "deck": "The title page can tell you more than the cover.",
+      "topics": [
+        "Celebrities",
+        "Books"
+      ],
+      "section": "Celebrities · Books",
+      "body": [
+        "Compare the cover credit with the full title page and acknowledgments. A collaborator may interview the subject, reconstruct a timeline or shape the narrative voice. The precise division of work varies.",
+        "Find a published interview about the writing process. Compare one anecdote across the interview and book. Notice where the author adds context, compresses time or signals uncertainty."
+      ]
+    },
+    {
+      "title": "A family portrait without faces",
+      "deck": "An afternoon photo project built from everyday objects.",
+      "topics": [
+        "Parenting",
+        "Photography"
+      ],
+      "section": "Parenting · Photography",
+      "body": [
+        "Ask each family member to pick an object that reminds them of home. Photograph the objects beside a window on the same plain background. Keep the camera height consistent so the pictures form a set.",
+        "Let each person dictate a one-sentence caption. Print the pictures or keep a private album. Check for names, addresses and reflections before anyone shares a frame."
+      ]
+    },
+    {
+      "title": "How to read a tasting note",
+      "deck": "Translate the language of a restaurant menu into a useful question.",
+      "topics": [
+        "Restaurants",
+        "Wine",
+        "Coffee"
+      ],
+      "section": "Restaurants · Wine",
+      "body": [
+        "A coffee described as peachy may simply smell like ripe fruit. A wine described as dry can still have fruity aromas. Ask whether the description refers to aroma, sweetness, acidity or an added ingredient.",
+        "Try the distinction with two unsweetened coffees. Smell each first, then taste them warm and again as they cool. Write one word for aroma and another for texture."
+      ]
+    },
+    {
+      "title": "A photo walk with a turnaround time",
+      "deck": "Build a short trail itinerary around daylight and the return trip.",
+      "topics": [
+        "Adventure Travel",
+        "Travel Photography"
+      ],
+      "section": "Adventure Travel · Travel Photography",
+      "body": [
+        "Check official route closures, local weather and the time of sunset. Work backward from a safe return time, allowing for slower terrain and an extra buffer. Save the map offline and share the route with someone you trust.",
+        "Choose three pictures before setting out. Try a wide view, a detail and a foreground silhouette. When the turnaround time arrives, leave the last shot for another day."
+      ]
+    },
+    {
+      "title": "The fare after the extras",
+      "deck": "Build a door-to-door comparison before booking.",
+      "topics": [
+        "Airlines"
+      ],
+      "section": "Airlines",
+      "body": [
+        "Add the baggage you actually need in each direction, airport transfers and any compulsory fees. Check which carrier operates each leg because cabin limits may differ.",
+        "Compare arrival times with the last affordable train or bus. An inexpensive late flight can cost more once it requires a taxi. Save the fare rules with the booking so you can find them offline."
+      ]
+    },
+    {
+      "title": "The four minutes that decided a title",
+      "deck": "Cleveland and Golden State were tied at 89. Three very different decisions in Game 7 of the 2016 NBA Finals explain how the tie finally broke.",
+      "body": [
+        "Start with the player who missed. With just under two minutes left, Kyrie Irving’s five-foot jumper came off the rim. Andre Iguodala gathered the rebound and took off. His exchange with Stephen Curry left him bearing down on the basket, with J.R. Smith the one Cavalier in position to intervene.",
+        "In the famous view from behind the backboard, LeBron James appears almost out of nowhere. Watch the play once with your eyes on Smith. He turns his hips and rises across Iguodala’s path. Iguodala protects the ball, moves it and extends toward the glass. Those adjustments take a fraction of a second. James spends that fraction closing the gap.",
+        "The block preserved a tie. What makes the play worth rewinding is how differently the two defenders solved the same problem. Smith got between the ball and the rim. James ran to where the ball would be."
+      ],
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA",
+      "part": 1,
+      "series": "The four minutes that decided a title",
+      "question": "Could James have blocked it a moment later?",
+      "answer": "Under the NBA’s goaltending rule, a shot above the rim with a chance to score is protected after it touches the backboard. Watch the space between Iguodala’s release and the glass. That tiny window is where James meets the ball.",
+      "source": "NBA rulebook · Basket interference and goaltending",
+      "url": "https://official.nba.com/rule-no-11-basket-interference-goaltending/"
+    },
+    {
+      "title": "How Irving chose his defender",
+      "deck": "With the game still tied, Cleveland spent part of the shot clock arranging a one-on-one.",
+      "body": [
+        "At the start of the possession, find Klay Thompson on Irving. Now watch Smith again. He comes up to screen, bringing his defender, Curry, into the action. Golden State switches. Thompson follows Smith away. The screen has done its job even though Irving hasn’t gone anywhere.",
+        "Freeze the replay just before Irving starts his move. Curry is close enough to contest a jumper. The other Warriors have shooters to account for, and a second defender would have to leave somebody open to help. Irving now has room to use the threat of the drive.",
+        "He dribbles toward his right, gathers and rises behind the arc. The ball drops with 53 seconds left. It’s a contested three. A successful shot can make the setup look inevitable, so try this test. Stop the video before the release and decide whether you’d want the same look ten times."
+      ],
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA",
+      "part": 2,
+      "series": "The four minutes that decided a title",
+      "question": "Why did Cleveland involve Smith again?",
+      "answer": "A screen can create separation or change the matchup. If Thompson had fought over it and Curry had recovered to Smith, the Cavaliers might have needed a second action. Here the switch gave Irving the matchup on the first try."
+    },
+    {
+      "title": "The switch the Warriors wanted",
+      "deck": "On the next possession, Golden State got its preferred matchup too. Kevin Love had to stay in front of Curry.",
+      "body": [
+        "Watch Love’s feet. He shuffles out beyond the arc and gives ground when Curry threatens to drive. As Curry backs out, Love closes the gap again. A big defender who retreats too far concedes the pull-up. One who lunges forward can disappear from the play with one change of direction.",
+        "The score matters. The Warriors trailed by three, but there was time for another possession. A drive for two would have left them needing a stop or a foul. Keeping the ball outside gave Curry a chance to tie immediately. Love stayed close enough to contest the three, which missed.",
+        "James later made one free throw. The final was 93–89. Across those last minutes, two offenses went looking for switches and got them. If you grade the screens by the shots going in, you miss what each team actually controlled."
+      ],
+      "topics": [
+        "Basketball",
+        "NBA"
+      ],
+      "section": "Basketball · NBA",
+      "part": 3,
+      "series": "The four minutes that decided a title",
+      "question": "Try it in the next game you watch",
+      "answer": "For three possessions, record the defender before the screen, the defender afterward and whether a second defender helped. Only then add the result. The most interesting possession is often a good setup that ends with a miss.",
+      "source": "ESPN · Game 7 play-by-play",
+      "url": "https://www.espn.com/nba/playbyplay/_/gameId/400878160"
+    },
+    {
+      "title": "A pot of beans, three dinners",
+      "deck": "One inexpensive pot of white beans becomes a lemony supper, a crisp skillet and a velvety soup. The trick is knowing exactly when to stop cooking.",
+      "body": [
+        "For two people over three dinners, start with 500 g of dried cannellini beans. Soak overnight in plenty of water in the refrigerator. Drain, rinse and cover with fresh water by about 5 cm in a large pot. Add half an onion and two bay leaves. Bring to a full rolling boil for 30 minutes, topping up with hot water if needed. Cannellini are white kidney beans. Skip the slow cooker for this step.",
+        "Lower to a steady simmer. Start testing after another 20 minutes and keep cooking until several beans from different parts of the pot are creamy all the way through. Older beans can take much longer. Salt to taste. Remove the onion and bay. For a quicker route, use about six cups of drained canned white beans and low-salt vegetable stock.",
+        "Tonight, warm two cups of beans with half a cup of broth. Off the heat, stir in a tablespoon of olive oil, the zest of half a lemon and a squeeze of juice. Spoon over toast rubbed with a cut garlic clove. The broth should soak the center while the edges still crackle."
+      ],
+      "topics": [
+        "Cooking",
+        "Recipes",
+        "Healthy Eating"
+      ],
+      "section": "Cooking · Recipes",
+      "part": 1,
+      "series": "A pot of beans, three dinners",
+      "question": "How should I store the other portions?",
+      "answer": "Divide the remaining beans and broth between shallow containers. Refrigerate within two hours, or one hour above 32°C. Keep at 4°C or colder. Use within three to four days or freeze. Reheat leftovers to 74°C throughout.",
+      "source": "USDA · Leftover storage and reheating",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+    },
+    {
+      "title": "Listen for the sizzle to change",
+      "deck": "Dinner two is all about the skin. A wet bean steams. A dry one gets a crackly edge that holds up beside a sharp salad.",
+      "body": [
+        "Drain two cups of cooked beans, saving the liquid for tomorrow. Spread the beans on a clean towel and gently blot the tops. While they dry, shred a quarter of a small cabbage. Toss it with a pinch of salt and a tablespoon of vinegar. Let it soften as the beans cook.",
+        "Heat a tablespoon of oil in a wide skillet over medium heat. Slide in the dry beans in a single layer, taking care around any splatter. If they crowd the pan, work in batches. Leave them alone for three minutes. As the sharp sputter settles into a quieter fry, lift one bean with a spatula and look for a golden patch.",
+        "Turn in broad sweeps and cook another three to five minutes, until crisp in spots and heated through to 74°C. Take the skillet off the heat before adding half a teaspoon of smoked paprika. Spoon the beans onto the cabbage at the last second and finish with chopped parsley."
+      ],
+      "topics": [
+        "Cooking",
+        "Recipes",
+        "Healthy Eating"
+      ],
+      "section": "Cooking · Recipes",
+      "part": 2,
+      "series": "A pot of beans, three dinners",
+      "question": "The beans are sticking. Should I scrape harder?",
+      "answer": "Give them another minute if they’re pale underneath. A browned crust often releases more readily. If the first batch has left dark specks, wipe out the cooled pan before starting another. Burnt paprika will flavor everything that follows."
+    },
+    {
+      "title": "The soup needs a little resistance",
+      "deck": "On the third night, the same beans do two jobs. Half thicken the broth and half give the spoon something to find.",
+      "body": [
+        "Soften a diced carrot and half an onion in a tablespoon of olive oil over medium heat, about eight minutes. Add a chopped garlic clove and a small sprig of rosemary. Stir for 30 seconds, then pour in three cups of the reserved liquid, topping up with water or stock as needed.",
+        "Mash one cup of the remaining beans with a fork and a ladle of warm liquid. Stir that rough paste into the pot along with a cup of whole beans. Bring the soup to a rolling boil, stir thoroughly, then simmer until the carrot is tender. Remove the rosemary. Drag a spoon across the bottom. A trail that closes slowly means the broth has body.",
+        "Taste a spoonful plain. Add a drop of lemon to a second spoonful. If the second wakes up the rosemary and carrot, finish the pot with lemon. If both seem flat, adjust the salt a pinch at a time."
+      ],
+      "topics": [
+        "Cooking",
+        "Recipes",
+        "Healthy Eating"
+      ],
+      "section": "Cooking · Recipes",
+      "part": 3,
+      "series": "A pot of beans, three dinners",
+      "question": "What if the soup thickens in the bowl?",
+      "answer": "Bean starch continues to hold water as the soup cools. Add hot water a tablespoon at a time. If the soup is too thin, mash a few more whole beans against the side of the pot and stir them back in."
+    },
+    {
+      "title": "Lisbon in three frames",
+      "deck": "From the river to Rossio, a walk through the rebuilt city doubles as a photography assignment. A phone camera is enough.",
+      "body": [
+        "Begin in Praça do Comércio, facing inland with the Tagus behind you. Stand clear of the traffic lanes and tram tracks. Across the square, the arch opens onto Rua Augusta. From here, the bronze rider on the monument and the opening in the arch compete for the center of your frame.",
+        "Take the predictable picture first. Put the rider directly under the arch. Now walk sideways until a strip of sky or building separates them. Keep the phone at the same height and use the same lens. Compare the two pictures. The statue appears to travel much farther across the frame than the arch.",
+        "That shift is parallax. It gives you a way to reorganize a crowded city scene without asking anyone to move. Keep the version that makes the distance between the riverfront and the street most legible."
+      ],
+      "topics": [
+        "Travel Photography",
+        "Destinations",
+        "City Guides"
+      ],
+      "section": "Travel Photography · Destinations",
+      "part": 1,
+      "series": "Lisbon in three frames",
+      "question": "What should I save before leaving Wi-Fi?",
+      "answer": "Save a walking map showing Praça do Comércio, Rua Augusta, Rua de Santa Justa and Praça Dom Pedro IV, also called Rossio. Check current access and weather locally. The polished paving can be slippery in rain. All three photographs can be made from street level."
+    },
+    {
+      "title": "A street rebuilt with a ruler",
+      "deck": "Walk north under the arch and look down one of the cross streets. Here the city’s history shows up in repeating windows.",
+      "body": [
+        "The earthquake, fires and tsunami of 1755 devastated Lisbon’s lower town. The reconstruction associated with the Marquis of Pombal gave the Baixa its ordered grid, repeated façades and broad streets. Standardized building elements helped a huge rebuilding project move along. Timber frameworks inside masonry walls were designed to give buildings flexibility.",
+        "At Rua de Santa Justa, look west toward the iron lift. Find a safe spot on the pavement where you can see a row of balconies. Hold your phone upright, with the back parallel to the nearest façade. Keep the vertical lines straight and let the repeating windows lead toward the lift.",
+        "Now tip the phone up to include more sky. The buildings lean inward in the picture. That second frame may feel taller and more dramatic. Keep both until you can decide whether the picture is about the rhythm of the street or the height of the tower."
+      ],
+      "topics": [
+        "Travel Photography",
+        "Destinations",
+        "City Guides"
+      ],
+      "section": "Travel Photography · Destinations",
+      "part": 2,
+      "series": "Lisbon in three frames",
+      "question": "What can the photograph actually prove?",
+      "answer": "You can show repetition, alignment and changes in materials. You cannot establish which walls still contain original timber framing from a street photograph. Describe what you saw and credit the historical context separately.",
+      "source": "UNESCO · Lisbon’s Pombaline downtown",
+      "url": "https://whc.unesco.org/en/tentativelists/1980/"
+    },
+    {
+      "title": "Wait for a footstep in Rossio",
+      "deck": "The final picture needs a moving subject. The square supplies the stage with its waves of black and white stone.",
+      "body": [
+        "Continue north to Rossio. From the edge of the square, angle the camera down until the paving fills most of the frame. Find a place where two bands of stone sweep across opposite corners. Set focus on the pavement and hold the phone still.",
+        "Wait for a shoe, a wheel or a shadow to cross a pale band. Take a short sequence. In one frame the dark shape will disappear into the pattern. In another it will interrupt the wave just enough to suggest a person moving through it. You can do this without photographing anyone’s face.",
+        "Edit the walk down to three frames. Open with the view across the square, follow with the rows of windows and end close to the ground. The first gives us distance, the second gives us direction and the third gives us scale. Remove one picture. Which piece of the walk disappears?"
+      ],
+      "topics": [
+        "Travel Photography",
+        "Destinations",
+        "City Guides"
+      ],
+      "section": "Travel Photography · Destinations",
+      "part": 3,
+      "series": "Lisbon in three frames",
+      "question": "Try the same assignment close to home",
+      "answer": "Choose an open space, a street with repeated shapes and a patterned surface. Give yourself ten minutes at each. Use one lens for the entire walk so the change in scale comes from your feet."
+    },
+    {
+      "title": "The apartment that costs a Saturday",
+      "deck": "A shorter commute looks like a bargain until you price the move. Here’s a worked example in pesos you can adapt to your own city.",
+      "body": [
+        "Imagine two apartments. A costs ₱15,000 per month and the round trip to work costs ₱160. B costs ₱17,000 and the round trip costs ₱40. Utilities are equal in this example. At 20 office days, A costs ₱18,200 including travel. B costs ₱17,800. That ₱2,000 jump in rent has turned into a ₱400 saving.",
+        "Now change only the calendar. At 12 office days, A costs ₱16,920 and B costs ₱17,480. The cheaper place to live has switched. For a hybrid worker, a month with holidays or a new office policy can matter more than the advertised fare.",
+        "The break-even point comes from dividing ₱2,000 in extra rent by ₱120 saved on each commute. That gives 16⅔ days. At 17 trips B pulls ahead by just ₱40. A single extra taxi ride could erase the advantage."
+      ],
+      "topics": [
+        "Personal Finance",
+        "Real Estate"
+      ],
+      "section": "Personal Finance · Real Estate",
+      "part": 1,
+      "series": "The apartment that costs a Saturday",
+      "question": "What belongs in the fare?",
+      "answer": "Start with your actual last four weeks. Include the short ride to the station, parking, tolls and your share of any carpool costs. If you already pay for a travel pass that works from either home, count only what changes."
+    },
+    {
+      "title": "The cash you need on day one",
+      "deck": "Rent is a monthly number. Getting the keys can be a much larger, one-day event.",
+      "body": [
+        "Suppose you already live in A. Moving to B requires ₱6,000 for transport and setup. The new landlord also asks for ₱17,000 in advance rent and a ₱17,000 refundable deposit. In this example you need ₱40,000 available before your old deposit comes back.",
+        "The advance pays for your first month, so counting it again as an extra expense would double the rent. A fully returned deposit ties up cash temporarily. The ₱6,000 move is different. That money is gone. With monthly savings of ₱400, you would need 15 months just to recover it.",
+        "A one-year lease changes the answer again. Twelve months of savings come to ₱4,800, leaving you ₱1,200 behind when the lease ends. Write down the actual dates of deposits and refunds beside your paydays. A move can work over two years and still leave you short on the day you sign."
+      ],
+      "topics": [
+        "Personal Finance",
+        "Real Estate"
+      ],
+      "section": "Personal Finance · Real Estate",
+      "part": 2,
+      "series": "The apartment that costs a Saturday",
+      "question": "What if the old lease overlaps?",
+      "answer": "Add any rent you must pay on the empty apartment to the one-time moving costs. Another ₱3,000 raises the recovery period from 15 months to 22½ at the same monthly saving. Check both contracts for notice periods and refund terms."
+    },
+    {
+      "title": "Put the hours back on the calendar",
+      "deck": "The closer home gives you time as well as a different bill. Here’s how to decide what that time is worth to you.",
+      "body": [
+        "Suppose B cuts 40 minutes from the round trip. At 12 office days, that returns eight hours a month, the length of a working Saturday. Those hours arrive in small pieces. Would the earlier bus get you home for dinner, or would you spend the extra time waiting for the same school pickup?",
+        "At that schedule B costs ₱560 extra each month before moving costs. Spread the ₱6,000 move across a year and add ₱500 a month. The total premium is ₱1,060 for eight hours, or ₱132.50 per hour reclaimed. That is a price you can compare with other ways of freeing up time.",
+        "Try the route both ways at your usual hours before signing. Record the longest wait, the cost of a rainy-day backup and when you actually get home. Then do the calculation for a light month and a busy one. If the answer flips, you know exactly which assumption to check with your employer."
+      ],
+      "topics": [
+        "Personal Finance",
+        "Real Estate"
+      ],
+      "section": "Personal Finance · Real Estate",
+      "part": 3,
+      "series": "The apartment that costs a Saturday",
+      "question": "What if I work from home full time?",
+      "answer": "Set trips to zero. There are no commuting hours to divide by. Compare rent, workspace, power, internet and other trips instead. The calculator leaves the hourly figure blank when there’s no time saving."
+    }
+  ]
+}</script><script>
 'use strict';
 const {pages}=JSON.parse(document.querySelector('#issue').textContent);
 const get=id=>document.getElementById(id), key='daily-edit-guide-v1';
@@ -32,9 +648,31 @@ function option(value,title){const o=document.createElement('option');o.value=va
 pages.forEach((p,i)=>get('toc').append(option(i,String(i+1).padStart(2,'0')+' · '+p.title)));
 function pref(){document.documentElement.classList.toggle('dark',dark);document.documentElement.style.setProperty('--size',size+'px');get('theme').setAttribute('aria-pressed',dark);get('theme').textContent=dark?'Dark mode on':'Dark mode off';get('smaller').disabled=size<=16;get('larger').disabled=size>=28}
 function bookmarks(){const s=get('saved');s.replaceChildren(option('',marks.size?'Choose a saved page':'No saved pages'));[...marks].sort((a,b)=>a-b).forEach(i=>s.append(option(i,(i+1)+' · '+pages[i].title)));s.disabled=!marks.size;get('bookmark').setAttribute('aria-pressed',marks.has(idx));get('bookmark').textContent=marks.has(idx)?'★ Saved':'☆ Bookmark'}
+function budget(days){
+  const difference=2000-120*days;
+  const hours=days*40/60;
+  const money=value=>'₱'+value.toLocaleString('en-PH',{maximumFractionDigits:2});
+  const cost=difference+500;
+  return days+' office days · A '+money(15000+160*days)+' · B '+money(17000+40*days)+
+    '. Including the move over 12 months, B costs '+money(Math.abs(cost))+(cost<0?' less':' more')+
+    ' per month.'+(days?' Time back: '+hours.toFixed(1)+' h.'+(cost>0?' Cost per hour saved: '+money(cost/hours)+'.':''):'');
+}
+get('paper').addEventListener('input',event=>{
+  if(event.target.matches('.numbers input'))event.target.nextElementSibling.textContent=budget(+event.target.value);
+});
 function pageMarkup(page){
-const p=pages[page];
-return '<div class="folio"><span>The Daily Edit</span><b>Guide · '+String(page+1).padStart(2,'0')+'</b></div><div class="sampleBody"><div class="kicker">'+esc(p.section)+'</div><h1 class="headline">'+esc(p.title)+'</h1><p class="deck">'+esc(p.deck)+'</p><div class="textcol">'+p.body.map(line=>'<p>'+esc(line)+'</p>').join('')+'</div></div>';
+  const p=pages[page];
+  const progress=p.part?'<div class="series">Part '+p.part+' of 3 '+
+    [1,2,3].map(n=>'<span class="'+(n<=p.part?'read':'')+'"></span>').join('')+'</div>':'';
+  const extra=p.question?'<details><summary>'+esc(p.question)+'</summary><p>'+esc(p.answer)+'</p></details>':'';
+  const calculator=p.part===3&&p.topics.includes('Personal Finance')?
+    '<div class="numbers">Change your office days per month<input aria-label="Office days per month" type="range" min="0" max="26" value="12"><output aria-live="polite">'+budget(12)+'</output></div>':'';
+  const jump=p.part&&p.part<3?'<button class="jump" data-go="'+(page+1)+'">Next → '+esc(pages[page+1].title)+'</button>':'';
+  return '<div class="folio"><span>The Daily Edit</span><b>Guide · '+String(page+1).padStart(2,'0')+'</b></div>'+
+    '<div class="sampleBody"><div class="kicker">'+esc(p.section)+'</div>'+progress+
+    '<h1 class="headline">'+esc(p.title)+'</h1><p class="deck">'+esc(p.deck)+'</p>'+
+    '<div class="textcol">'+p.body.map(line=>'<p>'+esc(line)+'</p>').join('')+'</div>'+
+    calculator+extra+(p.url?link(p.url,p.source+' ↗'):'')+jump+'</div>';
 }
 function render(){const num=String(idx+1).padStart(2,'0');get('paper').innerHTML=pageMarkup(idx);get('toc').value=idx;get('count').textContent=num+' / '+pages.length;get('prev').disabled=idx===0;get('next').disabled=idx===pages.length-1;bookmarks();pref()}
 function go(i){if(!Number.isInteger(i)||i<0||i>=pages.length)return;if(drag)clearTurn();idx=i;render();window.scrollTo(0,0);positionGrips();save()}
