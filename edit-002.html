@@ -19,7 +19,12 @@ body{overflow-x:clip}
 .workbox .proofslot{display:grid;grid-template-columns:6em auto;gap:12px;align-items:center;margin:.65em 0}.body-single{max-width:73ch}.textcol{max-width:68ch}
 @media(max-width:749px){#stage{margin:0}.controls,.navinner{min-height:49px}}
 @media(prefers-reduced-motion:reduce){.turning #paper:after,.turning #paper:before{display:none}}
-@media print{#peek{display:none!important}#stage{box-shadow:none}}#peek:not([hidden])::before{content:attr(data-folio);position:absolute;top:2.3rem;writing-mode:vertical-rl;font:700 .68rem system-ui;letter-spacing:.08em;color:var(--accent);max-height:65vh;text-overflow:ellipsis;overflow:hidden;background:var(--paper);padding:5px 1px}.from-right #peek:before{right:3px}.from-left #peek:before{left:3px}  .top #library{font:700 16px Georgia,serif;border:none;padding:4px 1px;white-space:nowrap;margin-right:auto}.top .navinner{gap:5px}@media(max-width:365px){.top #library{font-size:14px}.top .navinner button{font-size:12px;padding:5px 6px}} </style></head><body>
+@media print{#peek{display:none!important}#stage{box-shadow:none}}#peek:not([hidden])::before{content:attr(data-folio);position:absolute;top:2.3rem;writing-mode:vertical-rl;font:700 .68rem system-ui;letter-spacing:.08em;color:var(--accent);max-height:65vh;text-overflow:ellipsis;overflow:hidden;background:var(--paper);padding:5px 1px}.from-right #peek:before{right:3px}.from-left #peek:before{left:3px}  .top #library{font:700 16px Georgia,serif;border:none;padding:4px 1px;white-space:nowrap;margin-right:auto}.top .navinner{gap:5px}@media(max-width:365px){.top #library{font-size:14px}.top .navinner button{font-size:12px;padding:5px 6px}} #paper .reading-link, #peek .reading-link{display:block;border-left:4px solid var(--accent);background:var(--soft);color:var(--ink);padding:16px 18px;margin:24px 0;text-decoration:none;overflow-wrap:anywhere}
+.reading-link span{display:block;font:700 12px/1.4 system-ui;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.reading-link strong{display:block;margin:6px 0;font: bold 21px/1.2 Georgia,serif;text-decoration:underline;text-underline-offset:3px}
+.reading-link small{font:13px/1.5 system-ui;color:var(--muted)}
+.reading-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+</style></head><body>
 <header class="top"><div class="navinner"><button class="brand" id="library" aria-label="Back to library">← Library</button><button id="bookmark" aria-pressed="false">Bookmark</button><button id="prefs">Reading tools</button></div></header>
 <div id="stage"><div id="peek" class="paper" inert aria-hidden="true" hidden></div><main id="paper" class="paper" aria-label="Magazine page" tabindex="-1"></main></div>
 <nav class="bottom" aria-label="Page navigation"><div class="controls"><button id="prev" aria-label="Previous page">← Prev</button><label for="toc" class="sr">Contents · Jump to page</label><select id="toc"></select><span class="pagecount" id="count" aria-live="polite"></span><button id="next" aria-label="Next page">Next →</button></div></nav>
@@ -34,6 +39,238 @@ let idx=Math.min(pages.length-1,Math.max(0,Number(state.page)||0));let marks=new
 let size=Math.max(16,Math.min(28,Number(state.size)||19)),dark=!!state.dark;
 function save(){Object.assign(state,{page:idx,size,dark,marks:[...marks],opened:true});try{localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('de-app-prefs',JSON.stringify({size,dark}))}catch{get('msg').textContent='This browser has disabled local saving.'}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reading=[
+  {
+    "url": "https://www.nba.com/news/power-rankings-2023-24-week-3",
+    "publisher": "NBA",
+    "title": "Philadelphia’s strong start in the November 2023 power rankings",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://www.unpackinggame.com/",
+    "publisher": "Witch Beam",
+    "title": "Game and accessibility notes",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://www.nba.com/news/power-rankings-2023-24-week-3",
+    "publisher": "NBA",
+    "title": "Philadelphia’s strong start in the November 2023 power rankings",
+    "original": true,
+    "full": true
+  },
+  {
+    "url": "https://www.basketballforcoaches.com/post-moves/",
+    "publisher": "Basketball For Coaches",
+    "title": "Nine ways to create space in the post",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://www.nba.com/stats/help/glossary",
+    "publisher": "NBA Stats",
+    "title": "Look up pace, possessions and offensive rating",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.basketballforcoaches.com/basketball-screens/",
+    "publisher": "Basketball For Coaches",
+    "title": "Recognize 17 kinds of screens",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://www.basketballforcoaches.com/man-to-man-defense/",
+    "publisher": "Basketball For Coaches",
+    "title": "When to help and rotate in man-to-man defense",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://www.basketballforcoaches.com/pick-and-roll/",
+    "publisher": "Basketball For Coaches",
+    "title": "How the pick-and-roll creates an advantage",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://www.basketballforcoaches.com/rebounding-drills/",
+    "publisher": "Basketball For Coaches",
+    "title": "Seven drills for boxing out and rebounding",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://www.nba.com/stats/help/glossary",
+    "publisher": "NBA Stats",
+    "title": "Look up pace, possessions and offensive rating",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://www.unpackinggame.com/",
+    "publisher": "Witch Beam",
+    "title": "Game and accessibility notes",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.playstation.com/en-us/support/games/capture-ps5-gameplay-screenshots/",
+    "publisher": "PlayStation",
+    "title": "Capture gameplay on PS5",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://hempuli.com/baba/",
+    "publisher": "Hempuli",
+    "title": "How Baba Is You turns its rules into puzzle pieces",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://partner.steamgames.com/doc/features/steam_controller/action_set_layers",
+    "publisher": "Valve",
+    "title": "Steam Input action set layers",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://developers.meta.com/vr/documentation/web/webxr-first-steps/",
+    "publisher": "Meta",
+    "title": "WebXR first steps",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API/Inputs",
+    "publisher": "MDN",
+    "title": "WebXR inputs and input sources",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://partner.steamgames.com/doc/features/playtest",
+    "publisher": "Valve",
+    "title": "Steam Playtest",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.samsung.com/us/support/answer/ANS10004548/",
+    "publisher": "Samsung",
+    "title": "Import and export PDFs in Notes",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.samsung.com/uk/support/mobile-devices/where-can-i-find-downloaded-files-on-my-samsung-galaxy-smartphone/",
+    "publisher": "Samsung",
+    "title": "Find downloaded files",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://support.google.com/android/answer/9286773",
+    "publisher": "Google",
+    "title": "Use Quick Share on Android",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://www.samsung.com/ca/support/mobile-devices/set-a-maximum-charge-level-on-your-samsung-galaxy/",
+    "publisher": "Samsung Canada",
+    "title": "Battery protection settings",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.samsung.com/us/support/answer/ANS10001401/",
+    "publisher": "Samsung",
+    "title": "Secure Folder",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "publisher": "OpenAI",
+    "title": "ChatGPT release notes",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "publisher": "OpenAI",
+    "title": "ChatGPT release notes",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+    "publisher": "OpenAI",
+    "title": "How to write and refine a ChatGPT prompt",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "publisher": "OpenAI",
+    "title": "Evaluation best practices",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq",
+    "publisher": "OpenAI",
+    "title": "image inputs and limitations",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "publisher": "OpenAI",
+    "title": "Evaluation best practices",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://pia.gov.ph/news/borongans-christmas-display-highlights-citys-emerging-dive-tourism/",
+    "publisher": "Philippine Information Agency",
+    "title": "Borongan dispatch, December 4",
+    "original": true,
+    "full": true
+  },
+  {
+    "url": "https://esawebb.org/news/weic2624/",
+    "publisher": "ESA/Webb",
+    "title": "Cassiopeia A science release, November 23",
+    "original": true,
+    "full": true
+  },
+  {
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/break-even-point-bep/",
+    "publisher": "Corporate Finance Institute",
+    "title": "Calculate how many sales cover your costs",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Logic_puzzle",
+    "publisher": "Wikipedia",
+    "title": "How logic grid puzzles work",
+    "original": false,
+    "full": false
+  }
+];
+function readingLink(item){
+  const label=item.full?'Read the full article':item.original?'Continue reading · Source':'Continue reading';
+  return '<a class="reading-link" target="_blank" rel="noopener noreferrer" href="'+esc(item.url)+'">'+
+    '<span>'+label+'</span><strong>'+esc(item.title)+' ↗</strong>'+
+    '<small>'+esc(item.publisher)+(item.original?'':' · Related reading')+' · Opens online in a new tab</small></a>';
+}
 function link(url,label){return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'}
 function option(value,title){const o=document.createElement('option');o.value=value;o.textContent=title;return o}
 pages.forEach((p,i)=>get('toc').append(option(i,String(i+1).padStart(2,'0')+' · '+p.title)));
@@ -66,7 +303,9 @@ const intro='<div class="intro"><div class="kicker">'+esc(p.section)+'</div><h1 
 let s=n===1?'<div class="dateline"><span>Philippine edition · Early release</span><span>Sunday · 06 December 2026</span></div><div class="mast">The Daily Edit</div><div class="folio"><span>Sport · Play · Technology</span><b>Issue 002</b></div><div class="cover-grid"><div class="cover-intro">'+intro+'</div><div class="cover-copy">'+body+button(3,'Read the cover story →')+button(11,'Gaming · 11')+button(18,'Galaxy · 18')+button(23,'AI · 23')+button(29,'News · 29')+'</div><div class="cover-photo">'+img+'</div></div>':'<div class="folio"><span>The Daily Edit &nbsp; / &nbsp; 002</span><b>06 DEC 2026 &nbsp; · &nbsp; '+num+'</b></div>'+intro;
 if(n>1){if(p.photo&&photos[p.photo].w/photos[p.photo].h<1.55)s+='<div class="story-grid"><div>'+img+'</div>'+body+'</div>';else s+='<div class="wide-photo">'+img+'</div><div class="body-single">'+body+'</div>'}
 if(!preview)s+=extras(n);
-if(refs[n])s+='<div class="sources"><b>Further reading</b> &nbsp; '+refs[n].map(k=>link(sources[k][1],sources[k][0])).join(' ')+'</div>';
+s+=readingLink(reading[n-1]);
+const additional=(refs[n]||[]).filter(key=>!["baba"].includes(key)).map(key=>sources[key]).filter(([,url])=>url!==reading[n-1].url);
+if(additional.length)s+='<div class="sources"><b>More sources</b> '+additional.map(([title,url])=>link(url,title)).join(' ')+'</div>';
 s+='<div class="endrow"><span>Sunday, December 6 · Philippine early release</span><span>'+num+' / 32</span></div>';
 return s;}
 function render(){const num=String(idx+1).padStart(2,'0');get('paper').innerHTML=pageMarkup(idx);get('toc').value=idx;get('count').textContent=num+' / 32';get('prev').disabled=idx===0;get('next').disabled=idx===pages.length-1;bookmarks();pref()}

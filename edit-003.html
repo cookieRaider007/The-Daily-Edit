@@ -9,7 +9,12 @@ body{overflow-x:clip}#stage{position:relative;isolation:isolate;max-width:1120px
 .folio b,.kicker,.sec{color:var(--accent)}.kicker{font:700 .73rem/1.3 system-ui;letter-spacing:.14em}.headline{max-width:17ch}.mast{border-top:4px solid var(--ink);padding-top:.06em}.cover-grid .headline{max-width:10ch}.primary-photo{margin-top:1rem}.spread{max-width:920px;margin:32px auto 0;border-top:1px solid var(--line);padding-top:16px}.spread:before{content:"From the gallery";display:block;font:700 .70rem system-ui;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin:0 0 10px}.workbox .proofslot{display:grid;grid-template-columns:7em 1fr;gap:12px;align-items:center;margin:.65em 0}.workbox summary{font-weight:650}.workbox table{width:100%;border-collapse:collapse;text-align:center;margin:12px 0}.workbox caption{text-align:left;margin-bottom:5px}.workbox th,.workbox td{padding:6px 2px;border-bottom:1px solid var(--line)}.headline:focus{outline:none}figcaption{max-width:85ch}.credit{font-size:.72rem}.smallshot{max-width:420px;margin:0 auto 18px}.smallshot .photoimg{width:auto;max-width:100%;margin:auto}.endrow{padding-bottom:18px}.cover-grid .photoimg,.wide-photo .photoimg{background:var(--paper)}.controls select{color:var(--navink)}.controls select option{color:#17262d}
 @media(max-width:749px){#stage{margin:0}.controls,.navinner{min-height:49px}.cover-grid .headline{max-width:none;font-size:clamp(2.65rem,11vw,4.8rem)}.mast{font-size:clamp(2.8rem,11vw,5.5rem)}.cover-grid .photoimg{max-height:none}.headline{font-size:clamp(2.16rem,9vw,3.2rem)}.folio{gap:5px}.cover-grid .cover-photo{margin-top:6px}.textcol{line-height:1.62}.endrow{padding-right:14px}.workbox{padding:14px}.corner{width:34px}}
 @media print{#fold,#peek,.corner{display:none!important}#stage{box-shadow:none}}
-.workbox .proofslot{grid-template-columns:minmax(72px,6em) minmax(0,1fr)}.workbox .proofslot select{min-width:0;width:100%}html.dark #backGrad stop:nth-child(1){stop-color:#38494b}html.dark #backGrad stop:nth-child(2){stop-color:#506063}html.dark #backGrad stop:nth-child(3){stop-color:#778687}html.dark #backGrad stop:nth-child(4){stop-color:#516165}html.dark #backGrad stop:nth-child(5){stop-color:#293a3d}html.dark #foldFace{stroke:#738184}@media(max-width:359px){.workbox .proofslot{grid-template-columns:5.4em minmax(0,1fr);gap:5px}} .top #library{font:700 16px Georgia,serif;border:none;padding:4px 1px;white-space:nowrap;margin-right:auto}.top .navinner{gap:5px}@media(max-width:365px){.top #library{font-size:14px}.top .navinner button{font-size:12px;padding:5px 6px}} </style></head><body>
+.workbox .proofslot{grid-template-columns:minmax(72px,6em) minmax(0,1fr)}.workbox .proofslot select{min-width:0;width:100%}html.dark #backGrad stop:nth-child(1){stop-color:#38494b}html.dark #backGrad stop:nth-child(2){stop-color:#506063}html.dark #backGrad stop:nth-child(3){stop-color:#778687}html.dark #backGrad stop:nth-child(4){stop-color:#516165}html.dark #backGrad stop:nth-child(5){stop-color:#293a3d}html.dark #foldFace{stroke:#738184}@media(max-width:359px){.workbox .proofslot{grid-template-columns:5.4em minmax(0,1fr);gap:5px}} .top #library{font:700 16px Georgia,serif;border:none;padding:4px 1px;white-space:nowrap;margin-right:auto}.top .navinner{gap:5px}@media(max-width:365px){.top #library{font-size:14px}.top .navinner button{font-size:12px;padding:5px 6px}} #paper .reading-link, #peek .reading-link{display:block;border-left:4px solid var(--accent);background:var(--soft);color:var(--ink);padding:16px 18px;margin:24px 0;text-decoration:none;overflow-wrap:anywhere}
+.reading-link span{display:block;font:700 12px/1.4 system-ui;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.reading-link strong{display:block;margin:6px 0;font: bold 21px/1.2 Georgia,serif;text-decoration:underline;text-underline-offset:3px}
+.reading-link small{font:13px/1.5 system-ui;color:var(--muted)}
+.reading-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+</style></head><body>
 <header class="top"><div class="navinner"><button class="brand" id="library" aria-label="Back to library">← Library</button><button id="bookmark" aria-pressed="false">Bookmark</button><button id="prefs">Reading tools</button></div></header>
 <div id="stage"><div id="peek" class="paper" inert aria-hidden="true" hidden></div><main id="paper" class="paper" aria-label="Magazine page" tabindex="-1"></main><svg id="fold" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="castGrad" gradientUnits="userSpaceOnUse"><stop stop-color="#18272b" stop-opacity=".56"/><stop offset=".36" stop-color="#203336" stop-opacity=".26"/><stop offset="1" stop-color="#273e43" stop-opacity="0"/></linearGradient><linearGradient id="backGrad" gradientUnits="userSpaceOnUse"><stop stop-color="#d3c9b5"/><stop offset=".36" stop-color="#e6dfce"/><stop offset=".70" stop-color="#fffaf0"/><stop offset=".91" stop-color="#d9d3c5"/><stop offset="1" stop-color="#857e74"/></linearGradient></defs><polygon id="castFace" fill="url(#castGrad)"/><polygon id="foldFace" fill="url(#backGrad)" stroke="#9e998e" stroke-opacity=".55" stroke-width=".6"/></svg><span class="corner" id="forwardGrip" aria-hidden="true"></span><span class="corner" id="backGrip" aria-hidden="true"></span></div>
 <nav class="bottom" aria-label="Page navigation"><div class="controls"><button id="prev" aria-label="Previous page">← Prev</button><label for="toc" class="sr">Contents · Jump to page</label><select id="toc"></select><span class="pagecount" id="count" aria-live="polite"></span><button id="next" aria-label="Next page">Next →</button></div></nav>
@@ -24,6 +29,238 @@ let idx=Math.min(pages.length-1,Math.max(0,Number(state.page)||0));let marks=new
 let size=Math.max(16,Math.min(28,Number(state.size)||19)),dark=!!state.dark;
 function save(){Object.assign(state,{page:idx,size,dark,marks:[...marks],opened:true});try{localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('de-app-prefs',JSON.stringify({size,dark}))}catch{get('msg').textContent='This browser has disabled local saving.'}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reading=[
+  {
+    "url": "https://www.rockstargames.com/VI",
+    "publisher": "Rockstar Games",
+    "title": "GTA VI",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.rockstargames.com/VI/media/screenshots",
+    "publisher": "Rockstar Games",
+    "title": "official screenshot gallery",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://thegameawards.com/faq",
+    "publisher": "The Game Awards",
+    "title": "dates and voting rules",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.rockstargames.com/VI/media/screenshots",
+    "publisher": "Rockstar Games",
+    "title": "official screenshot gallery",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://thegameawards.com/news/the-music-of-gtavi-a-special-one-night-only-performance",
+    "publisher": "The Game Awards",
+    "title": "GTA VI music announcement",
+    "original": true,
+    "full": true
+  },
+  {
+    "url": "https://www.playstation.com/en-us/support/games/how-to-customize-game-presets-on-ps5-consoles/",
+    "publisher": "PlayStation",
+    "title": "PS5 game presets",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.monsterexpedition.com/press/",
+    "publisher": "Draknek & Friends",
+    "title": "game facts and press materials",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://developer.android.com/games/sdk/frame-pacing",
+    "publisher": "Android Developers",
+    "title": "How frame pacing affects the feel of a game",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://www.nintendo.com/au/support/articles/how-to-change-the-button-mapping-on-nintendo-switch-controllers/",
+    "publisher": "Nintendo",
+    "title": "Switch button mapping",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.realities.io/puzzling-places",
+    "publisher": "Realities.io",
+    "title": "Explore the scanned locations in Puzzling Places",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.realities.io/puzzling-places",
+    "publisher": "Realities.io",
+    "title": "Explore the scanned locations in Puzzling Places",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.mightycoconut.com/labyrinth",
+    "publisher": "Mighty Coconut",
+    "title": "Labyrinth course gallery",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://store.steampowered.com/remoteplay?l=english",
+    "publisher": "Valve",
+    "title": "Steam Remote Play",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://developers.meta.com/vr/documentation/web/webxr-first-steps/",
+    "publisher": "Meta",
+    "title": "WebXR first steps",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.monsterexpedition.com/press/",
+    "publisher": "Draknek & Friends",
+    "title": "game facts and press materials",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.samsung.com/ie/support/mobile-devices/how-to-use-camera-assistant-on-your-galaxy-s24-ultra/",
+    "publisher": "Samsung",
+    "title": "Camera Assistant for the S24 Ultra",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.samsung.com/ie/support/mobile-devices/how-to-use-camera-assistant-on-your-galaxy-s24-ultra/",
+    "publisher": "Samsung",
+    "title": "Camera Assistant for the S24 Ultra",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://usb.org/cable_connector",
+    "publisher": "USB-IF",
+    "title": "cable capabilities and markings",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://support.google.com/accessibility/android/answer/9350862?hl=en",
+    "publisher": "Google",
+    "title": "Live Caption on Android",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Exif",
+    "publisher": "Wikipedia",
+    "title": "What EXIF metadata records about a photograph",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://esawebb.org/images/weic2216d/",
+    "publisher": "ESA/Webb",
+    "title": "comparison and filter information",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://help.openai.com/en/articles/12168547-voice-dictation-faq",
+    "publisher": "OpenAI",
+    "title": "voice dictation",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+    "publisher": "OpenAI",
+    "title": "Data analysis help",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.w3.org/WAI/tutorials/images/decision-tree/",
+    "publisher": "W3C",
+    "title": "alternative text decision tree",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq",
+    "publisher": "OpenAI",
+    "title": "image inputs and limitations",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+    "publisher": "OpenAI",
+    "title": "December 2 announcement",
+    "original": true,
+    "full": true
+  },
+  {
+    "url": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth",
+    "publisher": "OpenAI",
+    "title": "How to check an answer from ChatGPT",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://www.nba.com/draft/2025/prospects/vj-edgecombe",
+    "publisher": "NBA",
+    "title": "VJ Edgecombe’s 2025 draft profile",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/",
+    "publisher": "NASA",
+    "title": "How and when to watch the Geminids",
+    "original": true,
+    "full": false
+  },
+  {
+    "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december",
+    "publisher": "ESA",
+    "title": "December 4 mission update",
+    "original": true,
+    "full": true
+  },
+  {
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/break-even-point-bep/",
+    "publisher": "Corporate Finance Institute",
+    "title": "Calculate how many sales cover your costs",
+    "original": false,
+    "full": false
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Logic_puzzle",
+    "publisher": "Wikipedia",
+    "title": "How logic grid puzzles work",
+    "original": false,
+    "full": false
+  }
+];
+function readingLink(item){
+  const label=item.full?'Read the full article':item.original?'Continue reading · Source':'Continue reading';
+  return '<a class="reading-link" target="_blank" rel="noopener noreferrer" href="'+esc(item.url)+'">'+
+    '<span>'+label+'</span><strong>'+esc(item.title)+' ↗</strong>'+
+    '<small>'+esc(item.publisher)+(item.original?'':' · Related reading')+' · Opens online in a new tab</small></a>';
+}
 function link(url,label){return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'}
 function option(value,title){const o=document.createElement('option');o.value=value;o.textContent=title;return o}
 pages.forEach((p,i)=>get('toc').append(option(i,String(i+1).padStart(2,'0')+' · '+p.title)));
@@ -55,7 +292,9 @@ const intro='<div class="intro"><div class="kicker">'+esc(p.section)+'</div><h1 
 let s=n===1?'<div class="dateline"><span>Philippine morning edition</span><span>Monday · 07 December 2026</span></div><div class="mast">The Daily Edit</div><div class="folio"><span>Gaming · Technology · AI</span><b>Issue 003</b></div><div class="cover-grid"><div class="cover-intro">'+intro+'</div><div class="cover-copy">'+body+button(4,'GTA VI · 04')+button(10,'Virtual reality · 10')+button(16,'Technology · 16')+button(22,'AI · 22')+button(28,'Film room · 28')+button(32,'Puzzle · 32')+'</div><div class="cover-photo">'+img+'</div></div>':'<div class="folio"><span>The Daily Edit &nbsp; / &nbsp; 003</span><b>07 DEC 2026 &nbsp; · &nbsp; '+num+'</b></div>'+intro;
 if(n>1){if(n===22)s+='<div class="smallshot">'+img+'</div><div class="body-single">'+body+'</div>';else if(p.photo&&photos[p.photo].w/photos[p.photo].h<1.55)s+='<div class="story-grid"><div>'+img+'</div>'+body+'</div>';else s+='<div class="wide-photo">'+img+'</div><div class="body-single">'+body+'</div>'}
 if(p.extra)for(const k of p.extra)s+='<div class="spread">'+figure(k)+'</div>';if(!preview)s+=extras(n);
-if(refs[n])s+='<div class="sources"><b>Further reading</b> &nbsp; '+refs[n].map(k=>link(sources[k][1],sources[k][0])).join(' ')+'</div>';
+s+=readingLink(reading[n-1]);
+const additional=(refs[n]||[]).filter(key=>!["devp", "henson"].includes(key)).map(key=>sources[key]).filter(([,url])=>url!==reading[n-1].url);
+if(additional.length)s+='<div class="sources"><b>More sources</b> '+additional.map(([title,url])=>link(url,title)).join(' ')+'</div>';
 s+='<div class="endrow"><span>Monday, December 7 · Philippine edition</span><span>'+num+' / 32</span></div>';
 return s;}
 function render(){const num=String(idx+1).padStart(2,'0');get('paper').innerHTML=pageMarkup(idx);get('toc').value=idx;get('count').textContent=num+' / 32';get('prev').disabled=idx===0;get('next').disabled=idx===pages.length-1;bookmarks();pref()}

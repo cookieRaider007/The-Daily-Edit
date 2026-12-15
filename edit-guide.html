@@ -913,11 +913,10 @@ function illustration(page){
     ' · Resized</figcaption></figure>';
 }
 function readingLink(item){
-  if(!item)return '';
-  const label=item.original?'Source':'Further reading';
+  const label=item.full?'Read the full article':item.original?'Continue reading · Source':'Continue reading';
   return '<a class="reading-link" target="_blank" rel="noopener noreferrer" href="'+esc(item.url)+'">'+
-    '<span>'+label+' · '+esc(item.publisher)+'</span><strong>'+esc(item.title)+' ↗</strong>'+
-    '<small>Opens online in a new tab</small></a>';
+    '<span>'+label+'</span><strong>'+esc(item.title)+' ↗</strong>'+
+    '<small>'+esc(item.publisher)+(item.original?'':' · Related reading')+' · Opens online in a new tab</small></a>';
 }
 function pageMarkup(page){
   const p=pages[page];
