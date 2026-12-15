@@ -28,6 +28,12 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
 .sampleBody figure img{width:100%;max-height:68vh;object-fit:contain;display:block;background:var(--soft)}
 .sampleBody figcaption,.sampleBody figcaption a{font:13px/1.45 system-ui;color:var(--muted);overflow-wrap:anywhere}
 .sampleBody figcaption{padding:10px 0;border-bottom:1px solid var(--line)}
+
+.sampleBody .reading-link{display:block;border-left:4px solid var(--accent);background:var(--soft);color:var(--ink);padding:16px 18px;margin:24px 0;text-decoration:none;overflow-wrap:anywhere}
+.reading-link span{display:block;font:700 12px/1.4 system-ui;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.reading-link strong{display:block;margin:6px 0;font: bold 21px/1.2 Georgia,serif;text-decoration:underline;text-underline-offset:3px}
+.reading-link small{font:13px/1.5 system-ui;color:var(--muted)}
+.reading-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 </style></head><body>
 <header class="top"><div class="navinner"><button class="brand" id="library" aria-label="Back to library">← Library</button><button id="bookmark" aria-pressed="false">Bookmark</button><button id="prefs">Reading tools</button></div></header>
 <div id="stage"><div id="peek" class="paper" inert aria-hidden="true" hidden></div><main id="paper" class="paper" aria-label="Magazine page" tabindex="-1"><h1>Field Guide</h1></main><svg id="fold" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="castGrad" gradientUnits="userSpaceOnUse"><stop stop-color="#18272b" stop-opacity=".56"/><stop offset=".36" stop-color="#203336" stop-opacity=".26"/><stop offset="1" stop-color="#273e43" stop-opacity="0"/></linearGradient><linearGradient id="backGrad" gradientUnits="userSpaceOnUse"><stop stop-color="#d3c9b5"/><stop offset=".36" stop-color="#e6dfce"/><stop offset=".70" stop-color="#fffaf0"/><stop offset=".91" stop-color="#d9d3c5"/><stop offset="1" stop-color="#857e74"/></linearGradient></defs><polygon id="castFace" fill="url(#castGrad)"/><polygon id="foldFace" fill="url(#backGrad)" stroke="#9e998e" stroke-opacity=".55" stroke-width=".6"/></svg><span class="corner" id="forwardGrip" aria-hidden="true"></span><span class="corner" id="backGrip" aria-hidden="true"></span></div>
@@ -47,7 +53,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "The East and West each have three divisions. Start with one matchup in each conference. Watch how both teams defend a high screen, then compare the shots they give up. The next six pages list every team with a different viewing challenge for each division.",
         "Division names help you locate teams. For the playoff picture, compare records across the whole conference. The top six in each conference qualify directly and teams seven through ten enter the play-in under the current format."
-      ]
+      ],
+      "reading": {
+        "publisher": "NBA",
+        "title": "Find all 30 teams by division",
+        "url": "https://www.nba.com/teams",
+        "original": false
+      }
     },
     {
       "title": "A bright bowl from the pantry",
@@ -61,7 +73,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "For two, drain and rinse a 400 g can of chickpeas. Mash a third with a fork. Stir in a tablespoon each of olive oil and lemon juice. The mashed beans hold the dressing without drowning the crunch.",
         "Fold in the remaining beans, a diced cucumber and a handful of chopped parsley. Taste before salting. Serve on whole-grain toast. If you’re packing lunch, keep the toast separate until you eat."
-      ]
+      ],
+      "reading": {
+        "publisher": "The Mediterranean Dish",
+        "title": "Try another chickpea salad with fresh herbs",
+        "url": "https://www.themediterraneandish.com/chickpea-salad/",
+        "original": false
+      }
     },
     {
       "title": "One square, three centuries",
@@ -75,7 +93,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Try Lisbon’s Praça do Comércio. Start on the river side and look through the arch toward the street grid. The rebuilt downtown took shape after the 1755 earthquake. Follow one street inland, then turn to look back at how the arch frames the water.",
         "Use the same trick anywhere. Pick a market or square, find a historic map in the local library collection and match three corners to today’s streets. Save an offline map and mark an accessible return route."
-      ]
+      ],
+      "reading": {
+        "publisher": "Wikipedia",
+        "title": "How Lisbon’s riverfront square was rebuilt",
+        "url": "https://en.wikipedia.org/wiki/Pra%C3%A7a_do_Com%C3%A9rcio",
+        "original": false
+      }
     },
     {
       "title": "The timestamp behind a headline",
@@ -89,7 +113,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Separate the time a report appeared from the time the event happened. Write down both with their time zones. An older clip uploaded today can look like a new development.",
         "Look for the election authority’s latest count and its definition of the denominator. Half the precincts reporting can represent far fewer than half the voters. Keep projections, unofficial counts and certified results in separate columns."
-      ]
+      ],
+      "reading": {
+        "publisher": "U.S. Election Assistance Commission",
+        "title": "From election night results to certification",
+        "url": "https://www.eac.gov/election-officials/election-results-canvass-and-certification",
+        "original": false
+      }
     },
     {
       "title": "A small test before a big demo",
@@ -103,7 +133,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Build a test set from invented customer questions. Include one answer in the manual, one absent from it and one with an ambiguous date. Write the acceptable outcomes before trying the assistant.",
         "Change a single policy in your test manual. Run the same questions again. A stale answer can reveal a caching problem. A confident answer for the missing policy tells you the product needs a clearer handoff to a person."
-      ]
+      ],
+      "reading": {
+        "publisher": "OpenAI",
+        "title": "How to build a test set and evaluate an AI system",
+        "url": "https://platform.openai.com/docs/guides/evaluation-best-practices",
+        "original": false
+      }
     },
     {
       "title": "Why a city can keep yesterday’s heat",
@@ -117,7 +153,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Pavement and buildings absorb energy during the day and release it after the sun goes down. Trees shade surfaces and cool the air as water evaporates from leaves. A satellite’s surface temperature map therefore answers a different question from a weather station’s air thermometer.",
         "Compare public thermal images of a park and nearby streets taken at the same hour. Check the image date, cloud cover and units. One hot evening illustrates a mechanism. A climate trend takes years of comparable observations."
-      ]
+      ],
+      "reading": {
+        "publisher": "U.S. Environmental Protection Agency",
+        "title": "What creates an urban heat island?",
+        "url": "https://www.epa.gov/heatislands/learn-about-heat-islands",
+        "original": false
+      }
     },
     {
       "title": "The apartment with the cheaper commute",
@@ -130,7 +172,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Imagine one apartment costs 950 a month with a 6 round-trip fare. Another costs 1,030 with a 1 fare. At 20 commuting days their totals are 1,070 and 1,050. At eight days the cheaper rent wins.",
         "Divide the 80 difference in rent by the 5 saved per trip. The break-even point is 16 days. List deposits separately from monthly costs, then add utilities and your actual travel time."
-      ]
+      ],
+      "reading": {
+        "publisher": "Center for Neighborhood Technology",
+        "title": "Compare the combined cost of housing and transport",
+        "url": "https://htaindex.cnt.org/about/",
+        "original": false
+      }
     },
     {
       "title": "The scene that changes with the sound",
@@ -144,7 +192,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Pick a short transition from a busy street into a quiet room. Close your eyes on the second pass. Does the room arrive in your ears before it appears on screen? Editors call that early arrival a J-cut.",
         "When the old sound continues over the new picture, that’s an L-cut. Try the scene again with captions. Mark where a score enters and where it disappears. Silence can be the cue that tells you to pay attention."
-      ]
+      ],
+      "reading": {
+        "publisher": "Adobe",
+        "title": "Hear how J-cuts and L-cuts connect two scenes",
+        "url": "https://www.adobe.com/creativecloud/video/post-production/cuts-in-film.html",
+        "original": false
+      }
     },
     {
       "title": "The color that changes rooms",
@@ -158,7 +212,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Place a fabric swatch beside a large paint sample on the actual wall. Look in morning daylight and under the evening lamp. Different pigments can look nearly identical under one light and separate under another.",
         "Move both samples beside the floor and curtains. Surrounding colors affect perception too. Keep a white card in view and make your choice in the lighting you use most often."
-      ]
+      ],
+      "reading": {
+        "publisher": "Datacolor",
+        "title": "Why matching colors can look different under another light",
+        "url": "https://www.datacolor.com/business-solutions/blog/what-is-metamerism/",
+        "original": false
+      }
     },
     {
       "title": "Atlantic • Reading a switch",
@@ -171,7 +231,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Track the two defenders in a high pick-and-roll. If they exchange assignments, watch where the screener goes. A quick seal against a smaller guard can be more valuable than a dribble matchup on the perimeter.",
         "Count the next three switches. How many turn into a post touch, a drive or a reset? The outcome begins with the pass the offense can actually make."
-      ]
+      ],
+      "reading": {
+        "publisher": "Basketball For Coaches",
+        "title": "How the pick-and-roll creates an advantage",
+        "url": "https://www.basketballforcoaches.com/pick-and-roll/",
+        "original": false
+      }
     },
     {
       "title": "Central • The invisible box-out",
@@ -184,7 +250,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "On a missed shot, follow the player between the rim and the opponent’s best rebounder. Holding that space can free a teammate to collect the ball. The rebound goes to one player in the box score, but two made it possible.",
         "Compare the offensive rebounds with the opponent’s defensive rebounds. Eight offensive boards in 32 chances is 25 percent. The same eight in 40 chances is 20 percent."
-      ]
+      ],
+      "reading": {
+        "publisher": "Basketball For Coaches",
+        "title": "Seven drills for boxing out and rebounding",
+        "url": "https://www.basketballforcoaches.com/rebounding-drills/",
+        "original": false
+      }
     },
     {
       "title": "Southeast • The corner decision",
@@ -197,7 +269,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Look away from the dribbler on a baseline drive. The weak-side corner defender can help at the rim or stay attached to the shooter. The teammate one pass away often has to cover both choices for a second.",
         "Pause when the driver picks up the ball. Predict whether the next pass goes to the corner or up to the wing. Replay and watch which defender moved first."
-      ]
+      ],
+      "reading": {
+        "publisher": "Basketball For Coaches",
+        "title": "When to help and rotate in man-to-man defense",
+        "url": "https://www.basketballforcoaches.com/man-to-man-defense/",
+        "original": false
+      }
     },
     {
       "title": "Northwest • Measuring pace",
@@ -210,7 +288,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Two teams can score 110 and play completely different games. Over 100 possessions, 110 points is an offensive rating of 110. Over 95 possessions, the same score is about 115.8 points per 100.",
         "When comparing teams, put possessions beside points. An offensive rebound extends the possession. It creates another shot without giving the other team a turn."
-      ]
+      ],
+      "reading": {
+        "publisher": "NBA Stats",
+        "title": "Look up pace, possessions and offensive rating",
+        "url": "https://www.nba.com/stats/help/glossary",
+        "original": false
+      }
     },
     {
       "title": "Pacific • The second screen",
@@ -223,7 +307,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Watch the screener when the ball handler rejects a pick. A quick turn can set a second screen from the opposite angle. A defender already leaning toward the first path has to change direction twice.",
         "Track where the big defender stands on the second action. Moving a single step toward the ball can open a pass behind the defense."
-      ]
+      ],
+      "reading": {
+        "publisher": "Basketball For Coaches",
+        "title": "Recognize 17 kinds of screens",
+        "url": "https://www.basketballforcoaches.com/basketball-screens/",
+        "original": false
+      }
     },
     {
       "title": "Southwest • Count the runners",
@@ -236,7 +326,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "After a change of possession, pause when the ball crosses half court. Count attackers and defenders between the ball and the rim. A three-on-two can disappear if two runners fill the same lane.",
         "Follow the last attacker into the picture. A trailing shooter sometimes gets the clearest look because the first defenders had to protect the basket."
-      ]
+      ],
+      "reading": {
+        "publisher": "Basketball For Coaches",
+        "title": "How a fast break develops",
+        "url": "https://www.basketballforcoaches.com/fast-break-basketball/",
+        "original": false
+      }
     },
     {
       "title": "How much room does a possession have?",
@@ -249,7 +345,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Under WNBA rules a defender cannot simply wait in the lane indefinitely without actively guarding someone. FIBA rules have no equivalent defensive three-second restriction. Watch where the help defender waits before a drive.",
         "Pick a possession with a shooter in each corner. Look for the moment a cutter makes a defender turn away from the ball. The same alignment can produce a different opening under different rules."
-      ]
+      ],
+      "reading": {
+        "publisher": "WNBA",
+        "title": "Find the defensive three-second rule in the official rulebook",
+        "url": "https://www.wnba.com/wnba-rule-book",
+        "original": false
+      }
     },
     {
       "title": "The first five seconds after a turnover",
@@ -263,7 +365,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "In soccer, follow the nearest three players after a lost pass. One may pressure the ball while the others close passing lanes. On an interception in American football, the former offense has to cover the return immediately.",
         "Compare how long the players sprint before slowing to reposition. Repeated acceleration and recovery help explain why match fitness involves more than distance covered."
-      ]
+      ],
+      "reading": {
+        "publisher": "Coaches’ Voice",
+        "title": "How teams press after losing possession",
+        "url": "https://www.coachesvoice.com/cv/counter-pressing-gegenpressing-football-tactics-explained-klopp-guardiola-bielsa-hasenhuttl/",
+        "original": false
+      }
     },
     {
       "title": "Where the feet go after the shot",
@@ -276,7 +384,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "In a tennis replay, freeze the picture after a wide forehand. Draw an imaginary angle between the opponent’s possible replies. The player’s recovery spot may sit well away from the center mark.",
         "Watch a boxer reset after a combination. Look at the position of the feet before the next exchange. In both sports, count the extra steps needed when the athlete finishes off balance."
-      ]
+      ],
+      "reading": {
+        "publisher": "Feel Tennis",
+        "title": "Practice timing the split step",
+        "url": "https://www.feeltennis.net/split-step/",
+        "original": false
+      }
     },
     {
       "title": "What a city budget actually bought",
@@ -289,7 +403,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "For a Philippine local project, start with the local government’s annual investment program and procurement notices on PhilGEPS. Match the project name, location and contract reference. A budget allocation and a signed contract describe different stages.",
         "Compare the scope quoted in an award notice with the completion report. Check whether drainage, resurfacing and lighting are in separate contracts before drawing conclusions about a price difference."
-      ]
+      ],
+      "reading": {
+        "publisher": "PhilGEPS",
+        "title": "Find public procurement notices and contract awards",
+        "url": "https://notices.philgeps.gov.ph/",
+        "original": false
+      }
     },
     {
       "title": "When a risk gets cut in half",
@@ -303,7 +423,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "In a hypothetical study, 2 out of 100 people in one group experience an outcome compared with 1 in 100 in another. That is a 50 percent relative reduction and a one percentage point absolute reduction.",
         "Look for the baseline risk, the number of participants and the follow-up period. Try rewriting the headline using the same denominator for both groups. That quick exercise makes the framing easier to see."
-      ]
+      ],
+      "reading": {
+        "publisher": "Mayo Clinic",
+        "title": "Compare absolute and relative risk using real examples",
+        "url": "https://www.mayoclinic.org/diseases-conditions/cancer/in-depth/cancer/art-20044092",
+        "original": false
+      }
     },
     {
       "title": "An ordinary shard with an address",
@@ -315,7 +441,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "A fragment of pottery can suggest a manufacturing tradition. Its position beside a hearth, inside a sealed floor layer or in recently disturbed soil changes the question it can answer. Archaeologists record that surrounding context before lifting it.",
         "At a museum, find two objects with similar dates. Which label tells you where the object was found and what was nearby? A gap in the label is a good question for the curator."
-      ]
+      ],
+      "reading": {
+        "publisher": "Archaeological Institute of America",
+        "title": "How archaeologists excavate and document a site",
+        "url": "https://www.archaeological.org/programs/educators/introduction-to-archaeology/archaeology-101/",
+        "original": false
+      }
     },
     {
       "title": "Why the index rose when most shares fell",
@@ -328,7 +460,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Give one company 80 percent of an index and the other two 10 percent each. If the large company rises 5 percent and both smaller ones fall 5 percent, the weighted index still gains 3 percent.",
         "With equal weights the same moves produce a loss of about 1.67 percent. Check the weighting method and the share of companies advancing before interpreting the headline."
-      ]
+      ],
+      "reading": {
+        "publisher": "S&P Dow Jones Indices",
+        "title": "See how the S&P 500 Equal Weight Index works",
+        "url": "https://www.spglobal.com/spdji/en/indices/equity/sp-500-equal-weight-index/",
+        "original": false
+      }
     },
     {
       "title": "A meeting with a decision at the end",
@@ -341,7 +479,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Before launching a weekend stall, agree on the decision you want to make on Monday. Write down the minimum margin after ingredients, transport and paid hours. Assign one person to count unsold stock.",
         "At the review, let the person closest to the work speak first. Compare the result with the threshold and record what you will change next time. A busy stall can still lose money."
-      ]
+      ],
+      "reading": {
+        "publisher": "Corporate Finance Institute",
+        "title": "Calculate how many sales cover your costs",
+        "url": "https://corporatefinanceinstitute.com/resources/accounting/break-even-point-bep/",
+        "original": false
+      }
     },
     {
       "title": "Who actually wrote the memoir?",
@@ -354,7 +498,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Compare the cover credit with the full title page and acknowledgments. A collaborator may interview the subject, reconstruct a timeline or shape the narrative voice. The precise division of work varies.",
         "Find a published interview about the writing process. Compare one anecdote across the interview and book. Notice where the author adds context, compresses time or signals uncertainty."
-      ]
+      ],
+      "reading": {
+        "publisher": "Wikipedia",
+        "title": "How ghostwriters collaborate on memoirs",
+        "url": "https://en.wikipedia.org/wiki/Ghostwriter",
+        "original": false
+      }
     },
     {
       "title": "A family portrait without faces",
@@ -367,7 +517,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Ask each family member to pick an object that reminds them of home. Photograph the objects beside a window on the same plain background. Keep the camera height consistent so the pictures form a set.",
         "Let each person dictate a one-sentence caption. Print the pictures or keep a private album. Check for names, addresses and reflections before anyone shares a frame."
-      ]
+      ],
+      "reading": {
+        "publisher": "UNICEF Parenting",
+        "title": "What to consider before sharing a family photo",
+        "url": "https://www.unicef.org/parenting/child-care/sharenting",
+        "original": false
+      }
     },
     {
       "title": "How to read a tasting note",
@@ -381,7 +537,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "A coffee described as peachy may simply smell like ripe fruit. A wine described as dry can still have fruity aromas. Ask whether the description refers to aroma, sweetness, acidity or an added ingredient.",
         "Try the distinction with two unsweetened coffees. Smell each first, then taste them warm and again as they cool. Write one word for aroma and another for texture."
-      ]
+      ],
+      "reading": {
+        "publisher": "World Coffee Research",
+        "title": "Explore the coffee sensory lexicon",
+        "url": "https://worldcoffeeresearch.org/resources/sensory-lexicon",
+        "original": false
+      }
     },
     {
       "title": "A photo walk with a turnaround time",
@@ -394,7 +556,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Check official route closures, local weather and the time of sunset. Work backward from a safe return time, allowing for slower terrain and an extra buffer. Save the map offline and share the route with someone you trust.",
         "Choose three pictures before setting out. Try a wide view, a detail and a foreground silhouette. When the turnaround time arrives, leave the last shot for another day."
-      ]
+      ],
+      "reading": {
+        "publisher": "U.S. National Park Service",
+        "title": "Plan a hike and choose a turnaround time",
+        "url": "https://www.nps.gov/articles/hiking-safety.htm",
+        "original": false
+      }
     },
     {
       "title": "The fare after the extras",
@@ -406,7 +574,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "body": [
         "Add the baggage you actually need in each direction, airport transfers and any compulsory fees. Check which carrier operates each leg because cabin limits may differ.",
         "Compare arrival times with the last affordable train or bus. An inexpensive late flight can cost more once it requires a taxi. Save the fare rules with the booking so you can find them offline."
-      ]
+      ],
+      "reading": {
+        "publisher": "U.S. Department of Transportation",
+        "title": "Check baggage rules and fees for U.S. flights",
+        "url": "https://www.transportation.gov/airconsumer/baggage",
+        "original": false
+      }
     },
     {
       "title": "The four minutes that decided a title",
@@ -425,8 +599,12 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "series": "The four minutes that decided a title",
       "question": "Could James have blocked it a moment later?",
       "answer": "Under the NBA’s goaltending rule, a shot above the rim with a chance to score is protected after it touches the backboard. Watch the space between Iguodala’s release and the glass. That tiny window is where James meets the ball.",
-      "source": "NBA rulebook · Basket interference and goaltending",
-      "url": "https://official.nba.com/rule-no-11-basket-interference-goaltending/"
+      "reading": {
+        "publisher": "NBA Official",
+        "title": "Rule 11 on basket interference and goaltending",
+        "url": "https://official.nba.com/rule-no-11-basket-interference-goaltending/",
+        "original": true
+      }
     },
     {
       "title": "How Irving chose his defender",
@@ -444,7 +622,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "part": 2,
       "series": "The four minutes that decided a title",
       "question": "Why did Cleveland involve Smith again?",
-      "answer": "A screen can create separation or change the matchup. If Thompson had fought over it and Curry had recovered to Smith, the Cavaliers might have needed a second action. Here the switch gave Irving the matchup on the first try."
+      "answer": "A screen can create separation or change the matchup. If Thompson had fought over it and Curry had recovered to Smith, the Cavaliers might have needed a second action. Here the switch gave Irving the matchup on the first try.",
+      "reading": {
+        "publisher": "ESPN",
+        "title": "Read the Game 7 report on Irving’s winning shot",
+        "url": "https://www.espn.com/nba/recap/_/gameId/400878160",
+        "original": false
+      }
     },
     {
       "title": "The switch the Warriors wanted",
@@ -463,8 +647,12 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "series": "The four minutes that decided a title",
       "question": "Try it in the next game you watch",
       "answer": "For three possessions, record the defender before the screen, the defender afterward and whether a second defender helped. Only then add the result. The most interesting possession is often a good setup that ends with a miss.",
-      "source": "ESPN · Game 7 play-by-play",
-      "url": "https://www.espn.com/nba/playbyplay/_/gameId/400878160"
+      "reading": {
+        "publisher": "ESPN",
+        "title": "Follow the final possessions in the Game 7 play-by-play",
+        "url": "https://www.espn.com/nba/playbyplay/_/gameId/400878160",
+        "original": true
+      }
     },
     {
       "title": "A pot of beans, three dinners",
@@ -484,8 +672,12 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "series": "A pot of beans, three dinners",
       "question": "How should I store the other portions?",
       "answer": "Divide the remaining beans and broth between shallow containers. Refrigerate within two hours, or one hour above 32°C. Keep at 4°C or colder. Use within three to four days or freeze. Reheat leftovers to 74°C throughout.",
-      "source": "USDA · Leftover storage and reheating",
-      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+      "reading": {
+        "publisher": "FoodSafety.gov",
+        "title": "Check safe refrigerator and freezer storage times",
+        "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+        "original": false
+      }
     },
     {
       "title": "Listen for the sizzle to change",
@@ -504,7 +696,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "part": 2,
       "series": "A pot of beans, three dinners",
       "question": "The beans are sticking. Should I scrape harder?",
-      "answer": "Give them another minute if they’re pale underneath. A browned crust often releases more readily. If the first batch has left dark specks, wipe out the cooled pan before starting another. Burnt paprika will flavor everything that follows."
+      "answer": "Give them another minute if they’re pale underneath. A browned crust often releases more readily. If the first batch has left dark specks, wipe out the cooled pan before starting another. Burnt paprika will flavor everything that follows.",
+      "reading": {
+        "publisher": "Love and Lemons",
+        "title": "Try a crispy chickpea variation in the oven",
+        "url": "https://www.loveandlemons.com/roasted-chickpeas/",
+        "original": false
+      }
     },
     {
       "title": "The soup needs a little resistance",
@@ -523,7 +721,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "part": 3,
       "series": "A pot of beans, three dinners",
       "question": "What if the soup thickens in the bowl?",
-      "answer": "Bean starch continues to hold water as the soup cools. Add hot water a tablespoon at a time. If the soup is too thin, mash a few more whole beans against the side of the pot and stir them back in."
+      "answer": "Bean starch continues to hold water as the soup cools. Add hot water a tablespoon at a time. If the soup is too thin, mash a few more whole beans against the side of the pot and stir them back in.",
+      "reading": {
+        "publisher": "Love and Lemons",
+        "title": "Make another version of white bean soup",
+        "url": "https://www.loveandlemons.com/white-bean-soup/",
+        "original": false
+      }
     },
     {
       "title": "Lisbon in three frames",
@@ -542,7 +746,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "part": 1,
       "series": "Lisbon in three frames",
       "question": "What should I save before leaving Wi-Fi?",
-      "answer": "Save a walking map showing Praça do Comércio, Rua Augusta, Rua de Santa Justa and Praça Dom Pedro IV, also called Rossio. Check current access and weather locally. The polished paving can be slippery in rain. All three photographs can be made from street level."
+      "answer": "Save a walking map showing Praça do Comércio, Rua Augusta, Rua de Santa Justa and Praça Dom Pedro IV, also called Rossio. Check current access and weather locally. The polished paving can be slippery in rain. All three photographs can be made from street level.",
+      "reading": {
+        "publisher": "Visit Lisboa",
+        "title": "Look out over the square from the Rua Augusta arch",
+        "url": "https://www.visitlisboa.com/en/places/arco-da-rua-augusta",
+        "original": false
+      }
     },
     {
       "title": "A street rebuilt with a ruler",
@@ -562,8 +772,12 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "series": "Lisbon in three frames",
       "question": "What can the photograph actually prove?",
       "answer": "You can show repetition, alignment and changes in materials. You cannot establish which walls still contain original timber framing from a street photograph. Describe what you saw and credit the historical context separately.",
-      "source": "UNESCO · Lisbon’s Pombaline downtown",
-      "url": "https://whc.unesco.org/en/tentativelists/1980/"
+      "reading": {
+        "publisher": "Lisbon Portugal Tourism",
+        "title": "Walk the rebuilt streets of Baixa",
+        "url": "https://www.lisbonportugaltourism.com/guide/baixa.html",
+        "original": false
+      }
     },
     {
       "title": "Wait for a footstep in Rossio",
@@ -582,7 +796,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "part": 3,
       "series": "Lisbon in three frames",
       "question": "Try the same assignment close to home",
-      "answer": "Choose an open space, a street with repeated shapes and a patterned surface. Give yourself ten minutes at each. Use one lens for the entire walk so the change in scale comes from your feet."
+      "answer": "Choose an open space, a street with repeated shapes and a patterned surface. Give yourself ten minutes at each. Use one lens for the entire walk so the change in scale comes from your feet.",
+      "reading": {
+        "publisher": "Visit Lisboa",
+        "title": "Explore Rossio and its wave-pattern paving",
+        "url": "https://www.visitlisboa.com/en/places/rossio",
+        "original": false
+      }
     },
     {
       "title": "The apartment that costs a Saturday",
@@ -600,7 +820,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "part": 1,
       "series": "The apartment that costs a Saturday",
       "question": "What belongs in the fare?",
-      "answer": "Start with your actual last four weeks. Include the short ride to the station, parking, tolls and your share of any carpool costs. If you already pay for a travel pass that works from either home, count only what changes."
+      "answer": "Start with your actual last four weeks. Include the short ride to the station, parking, tolls and your share of any carpool costs. If you already pay for a travel pass that works from either home, count only what changes.",
+      "reading": {
+        "publisher": "Consumer.gov",
+        "title": "Build a monthly budget for your own expenses",
+        "url": "https://www.consumer.gov/managing-your-money/making-budget",
+        "original": false
+      }
     },
     {
       "title": "The cash you need on day one",
@@ -618,7 +844,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "part": 2,
       "series": "The apartment that costs a Saturday",
       "question": "What if the old lease overlaps?",
-      "answer": "Add any rent you must pay on the empty apartment to the one-time moving costs. Another ₱3,000 raises the recovery period from 15 months to 22½ at the same monthly saving. Check both contracts for notice periods and refund terms."
+      "answer": "Add any rent you must pay on the empty apartment to the one-time moving costs. Another ₱3,000 raises the recovery period from 15 months to 22½ at the same monthly saving. Check both contracts for notice periods and refund terms.",
+      "reading": {
+        "publisher": "MoneyHelper",
+        "title": "Estimate upfront rental costs and deposits using a UK example",
+        "url": "https://www.moneyhelper.org.uk/en/homes/renting/how-much-rent-can-you-afford",
+        "original": false
+      }
     },
     {
       "title": "Put the hours back on the calendar",
@@ -636,7 +868,13 @@ html{--accent:#176466;--nav:#163338;--soft:#e6efe9;--paper:#faf8ed;--outside:#de
       "part": 3,
       "series": "The apartment that costs a Saturday",
       "question": "What if I work from home full time?",
-      "answer": "Set trips to zero. There are no commuting hours to divide by. Compare rent, workspace, power, internet and other trips instead. The calculator leaves the hourly figure blank when there’s no time saving."
+      "answer": "Set trips to zero. There are no commuting hours to divide by. Compare rent, workspace, power, internet and other trips instead. The calculator leaves the hourly figure blank when there’s no time saving.",
+      "reading": {
+        "publisher": "Consumer Financial Protection Bureau",
+        "title": "Find worksheets for tracking spending and cash flow",
+        "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+        "original": false
+      }
     }
   ]
 }</script><script>
@@ -674,6 +912,13 @@ function illustration(page){
     esc(photo.caption)+' · '+link(photo.url,photo.author)+' · '+link(photo.license||photo.url,photo.lic)+
     ' · Resized</figcaption></figure>';
 }
+function readingLink(item){
+  if(!item)return '';
+  const label=item.original?'Source':'Further reading';
+  return '<a class="reading-link" target="_blank" rel="noopener noreferrer" href="'+esc(item.url)+'">'+
+    '<span>'+label+' · '+esc(item.publisher)+'</span><strong>'+esc(item.title)+' ↗</strong>'+
+    '<small>Opens online in a new tab</small></a>';
+}
 function pageMarkup(page){
   const p=pages[page];
   const progress=p.part?'<div class="series">Part '+p.part+' of 3 '+
@@ -686,7 +931,7 @@ function pageMarkup(page){
     '<div class="sampleBody"><div class="kicker">'+esc(p.section)+'</div>'+progress+
     '<h1 class="headline">'+esc(p.title)+'</h1><p class="deck">'+esc(p.deck)+'</p>'+illustration(page)+
     '<div class="textcol">'+p.body.map(line=>'<p>'+esc(line)+'</p>').join('')+'</div>'+
-    calculator+extra+(p.url?link(p.url,p.source+' ↗'):'')+jump+'</div>';
+    calculator+extra+readingLink(p.reading)+jump+'</div>';
 }
 function render(){const num=String(idx+1).padStart(2,'0');get('paper').innerHTML=pageMarkup(idx);get('toc').value=idx;get('count').textContent=num+' / '+pages.length;get('prev').disabled=idx===0;get('next').disabled=idx===pages.length-1;bookmarks();pref()}
 function go(i){if(!Number.isInteger(i)||i<0||i>=pages.length)return;if(drag)clearTurn();idx=i;render();window.scrollTo(0,0);positionGrips();save()}
