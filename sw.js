@@ -1,6 +1,6 @@
 const prefix='daily-edit-'+self.registration.scope+'-';
-const current=prefix+'bcad1c2e8a887ae9';
-const files=["./edit-guide.html", "./edit-update-test.html", "./edit-001.html", "./edit-002.html", "./edit-003.html", "./edit-004.html", "./edit-friday.html", "./icon-192.png", "./icon-512.png", "./index.html", "./manifest.webmanifest"];
+const current=prefix+'bb05f85ce5a35049';
+const files=["./edit-guide.html", "./edit-update-test.html", "./edit-001.html", "./edit-002.html", "./edit-003.html", "./edit-004.html", "./edit-friday.html", "./icon-192.png", "./icon-512.png", "./index.html", "./manifest.webmanifest", "./edit-005.html"];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(current);
